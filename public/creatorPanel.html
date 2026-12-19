@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>THE CREATOR | المصمّمين</title>
+
+    <link
+        rel="icon"
+        href="/images/logo.jpeg"
+    >
+
+    <link
+        rel="stylesheet"
+        href="creatorPanel.css"
+    >
+
+<link rel="stylesheet" href="creatorUsers.css">
+<link rel="stylesheet" href="creatorActions.css">
+<link rel="stylesheet" href="globalBan.css">
+<link rel="stylesheet" href="announcements.css">
+<link rel="stylesheet" href="creatorLogs.css">
+
+<link rel="stylesheet" href="/creatorMaintenance.css">
+
+<script defer src="/maintenanceGuard.js"></script>
+</head>
+
+<body>
+
+    <div id="loadingScreen">
+
+        <img
+            src="/images/logo.jpeg"
+            alt="المصمّمين"
+        >
+
+        <h2>THE CREATOR</h2>
+
+        <p id="loadingMessage">
+            جاري التحقق من الصلاحيات...
+        </p>
+
+        <a href="/chat.html">
+            العودة إلى المحادثات
+        </a>
+
+    </div>
+
+    <div class="dashboard" id="dashboard" hidden>
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <img
+                    src="/images/logo.jpeg"
+                    alt="شعار المصمّمين"
+                >
+
+                <h2>المصمّمين</h2>
+
+                <span>THE CREATOR</span>
+
+            </div>
+
+            <nav>
+
+                <a href="#overview" class="active">
+                    📊 لوحة التحكم
+                </a>
+
+                <a href="#creatorUserManagement">
+                    👥 المستخدمون
+                </a>
+
+                <a href="#messages">
+                    💬 الرسائل والمجموعات
+                </a>
+
+                <a href="#storage">
+                    📁 التخزين والملفات
+                </a>
+
+                <a href="#roles">
+                    👑 إحصائيات الرتب
+                </a>
+
+                <a href="#system">
+                    ⚙️ حالة النظام
+                </a>
+
+            </nav>
+
+            <a href="/chat.html" class="back-button">
+                العودة إلى المحادثات
+            </a>
+
+        </aside>
+
+        <main class="main-content" id="overview">
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>لوحة تحكم المطوّر</h1>
+
+                    <p>مرحباً بك، مصطفى</p>
+
+                </div>
+
+                <button id="refreshButton">
+                    ↻ تحديث
+                </button>
+
+            </header>
+
+            <section class="creator-banner">
+
+                <div>
+
+                    <div class="creator-badge">
+                        👑 THE CREATOR
+                    </div>
+
+                    <h2>Mostafa Youness</h2>
+
+                    <p>@mostafa</p>
+
+                    <span class="online-status">
+                        <i></i>
+                        <span id="serverStatus">
+                            متصل بالسيرفر
+                        </span>
+                    </span>
+
+                </div>
+
+                <img
+                    src="/images/logo.jpeg"
+                    alt="المصمّمين"
+                >
+
+            </section>
+
+            <div id="errorMessage" role="alert"></div>
+
+            <section id="users">
+
+                <h2 class="section-title">
+                    المستخدمون
+                </h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card gold">
+
+                        <div class="stat-icon">👥</div>
+
+                        <p>إجمالي المستخدمين</p>
+
+                        <strong id="totalUsers">0</strong>
+
+                    </div>
+
+                    <div class="stat-card green">
+
+                        <div class="stat-icon">🟢</div>
+
+                        <p>المتصلون الآن</p>
+
+                        <strong id="onlineUsers">0</strong>
+
+                    </div>
+
+                    <div class="stat-card blue">
+
+                        <div class="stat-icon">👤</div>
+
+                        <p>المستخدمون الجدد اليوم</p>
+
+                        <strong id="todayUsers">0</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="messages">
+
+                <h2 class="section-title">
+                    الرسائل والمجموعات
+                </h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card blue">
+
+                        <div class="stat-icon">💬</div>
+
+                        <p>إجمالي الرسائل</p>
+
+                        <strong id="totalMessages">0</strong>
+
+                    </div>
+
+                    <div class="stat-card purple">
+
+                        <div class="stat-icon">✉️</div>
+
+                        <p>الرسائل الخاصة</p>
+
+                        <strong id="privateMessages">0</strong>
+
+                    </div>
+
+                    <div class="stat-card gold">
+
+                        <div class="stat-icon">👥</div>
+
+                        <p>عدد المجموعات</p>
+
+                        <strong id="totalGroups">0</strong>
+
+                    </div>
+
+                    <div class="stat-card purple">
+
+                        <div class="stat-icon">📨</div>
+
+                        <p>رسائل المجموعات</p>
+
+                        <strong id="groupMessages">0</strong>
+
+                    </div>
+
+                    <div class="stat-card green">
+
+                        <div class="stat-icon">⚡</div>
+
+                        <p>رسائل اليوم</p>
+
+                        <strong id="todayMessages">0</strong>
+
+                    </div>
+
+                    <div class="stat-card red">
+
+                        <div class="stat-icon">🚫</div>
+
+                        <p>حالات الحظر في المجموعات</p>
+
+                        <strong id="groupBans">0</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="storage">
+
+                <h2 class="section-title">
+                    التخزين والملفات
+                </h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card blue">
+
+                        <div class="stat-icon">📁</div>
+
+                        <p>الملفات المرفوعة</p>
+
+                        <strong id="totalAttachments">0</strong>
+
+                    </div>
+
+                    <div class="stat-card gold">
+
+                        <div class="stat-icon">💾</div>
+
+                        <p>حجم الملفات المسجّلة</p>
+
+                        <strong id="storageMB">0 MB</strong>
+
+                    </div>
+
+                    <div class="stat-card purple">
+
+                        <div class="stat-icon">😎</div>
+
+                        <p>الملصقات المرسلة</p>
+
+                        <strong id="totalStickers">0</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="roles">
+
+                <h2 class="section-title">
+                    توزيع الرتب العامة
+                </h2>
+
+                <div class="panel-box">
+
+                    <div id="rolesList"></div>
+
+                </div>
+
+            </section>
+
+            <section id="system">
+
+                <h2 class="section-title">
+                    حالة النظام
+                </h2>
+
+                <div class="panel-box">
+
+                    <div class="system-row">
+
+                        <span>مدة تشغيل السيرفر</span>
+
+                        <strong id="serverUptime">—</strong>
+
+                    </div>
+
+                    <div class="system-row">
+
+                        <span>آخر تحديث ناجح</span>
+
+                        <strong id="lastUpdate">—</strong>
+
+                    </div>
+
+                    <div class="system-row">
+
+                        <span>التحديث التلقائي</span>
+
+                        <strong class="success-text">
+                            كل 5 ثوانٍ
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+
+                <p>
+                    المصمّمين © 2026
+                </p>
+
+                <span>
+                    Developed by Mostafa Youness
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="creatorPanel.js"></script>
+
+<script src="creatorUsers.js"></script>
+<script src="creatorActions.js"></script>
+<script src="globalBan.js"></script>
+<script src="creatorAnnouncements.js"></script>
+<script src="creatorLogs.js"></script>
+
+<script src="/creatorMaintenance.js"></script>
+</body>
+
+</html>

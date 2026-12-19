@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>المصمّمين</title>
+
+    <link rel="icon" type="image/png"
+      href="/images/icon-192.png">
+
+
+
+
+
+<meta name="theme-color" content="#0066ff">
+
+
+    <link rel="stylesheet" href="style.css">
+<script src="/accountAccess.js"></script>
+
+<script defer src="/maintenanceGuard.js"></script>
+    <link rel="stylesheet" href="/mobile.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/images/icon-192.png">
+<link rel="stylesheet" href="/designersInstall.css">
+<script defer src="/designersInstall.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            <svg width="48" height="48" viewBox="0 0 24 24"
+                 fill="none" stroke="white" stroke-width="1.8">
+                <path d="M21 11.5a9 9 0 0 1-9 9
+                10 10 0 0 1-4-.8L3 21l1.3-5
+                A9 9 0 1 1 21 11.5Z"/>
+                <path d="M8 10h8M8 14h5"/>
+            </svg>
+        </div>
+
+        <h1>المصمّمين</h1>
+
+        <p class="subtitle">
+            تواصل، شارك، واصنع مجتمعك الخاص
+        </p>
+
+        <div class="tabs">
+
+            <button id="loginTab" class="active">
+                تسجيل الدخول
+            </button>
+
+            <button id="registerTab">
+                إنشاء حساب
+            </button>
+
+        </div>
+
+        <!-- Login Form -->
+
+        <form id="loginForm">
+
+            <label for="loginUsername">اسم المستخدم</label>
+
+            <input type="text"
+                   id="loginUsername"
+                   placeholder="أدخل اسم المستخدم"
+                   autocomplete="username"
+                   required>
+
+            <label for="loginPassword">كلمة المرور</label>
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="loginPassword"
+                       placeholder="أدخل كلمة المرور"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="button"
+                        class="show-password"
+                        onclick="togglePassword('loginPassword', this)">
+                    إظهار
+                </button>
+
+            </div>
+
+            <button type="submit" class="main-btn">
+                تسجيل الدخول
+            </button>
+
+        </form>
+
+        <!-- Register Form -->
+
+        <form id="registerForm" class="hidden">
+
+            <label for="fullName">الاسم الكامل</label>
+
+            <input type="text"
+                   id="fullName"
+                   placeholder="أدخل اسمك الكامل"
+                   autocomplete="name"
+                   required>
+
+            <label for="registerUsername">اسم المستخدم</label>
+
+            <input type="text"
+                   id="registerUsername"
+                   placeholder="اختر اسم مستخدم"
+                   autocomplete="username"
+                   minlength="3"
+                   required>
+
+            <label for="email">البريد الإلكتروني</label>
+
+            <input type="email"
+                   id="email"
+                   placeholder="example@gmail.com"
+                   autocomplete="email"
+                   required>
+
+            <label for="registerPassword">كلمة المرور</label>
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="registerPassword"
+                       placeholder="8 أحرف على الأقل"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <button type="button"
+                        class="show-password"
+                        onclick="togglePassword('registerPassword', this)">
+                    إظهار
+                </button>
+
+            </div>
+
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+
+            <input type="password"
+                   id="confirmPassword"
+                   placeholder="أعد كتابة كلمة المرور"
+                   autocomplete="new-password"
+                   required>
+
+            <button type="submit" class="main-btn">
+                إنشاء حساب
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <p class="footer">
+            جميع الحقوق محفوظة © المصمّمين
+        </p>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+
+    <script src="/mobile.js"></script>
+</body>
+</html>

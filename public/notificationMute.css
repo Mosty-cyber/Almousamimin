@@ -1,0 +1,185 @@
+.mute-dialog {
+    width: 400px;
+    max-width: 92vw;
+    max-height: 85vh;
+    box-sizing: border-box;
+
+    padding: 25px;
+    margin: auto;
+
+    background: linear-gradient(
+        145deg,
+        #142641,
+        #0b1629
+    );
+
+    border: 1px solid #304e75;
+    border-radius: 24px;
+
+    color: white;
+    direction: rtl;
+    text-align: center;
+
+    box-shadow: 0 20px 80px #00000090;
+    overflow-y: auto;
+}
+
+.mute-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(7px);
+}
+
+.mute-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 16px;
+
+    background: linear-gradient(
+        135deg,
+        #0055ff,
+        #00bfff
+    );
+
+    border-radius: 24px;
+    font-size: 35px;
+
+    box-shadow: 0 0 30px #008cff55;
+}
+
+.mute-dialog h2 {
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.mute-target-name {
+    color: #51c5ff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.mute-current-status {
+    padding: 13px;
+    margin-bottom: 18px;
+    background: #192e4b;
+    border-radius: 13px;
+    color: #a7c8e9;
+    font-size: 14px;
+}
+
+.mute-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mute-option {
+    width: 100%;
+    padding: 14px 16px;
+
+    border: 1px solid #284568;
+    border-radius: 14px;
+
+    background: #192f4e;
+    color: white;
+
+    text-align: right;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mute-option:hover {
+    background: #245486;
+    border-color: #00bfff;
+    transform: translateY(-2px);
+}
+
+.mute-option:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.mute-option.permanent {
+    color: #ff8585;
+    background: #422135;
+    border-color: #71334b;
+}
+
+.mute-option.unmute {
+    color: #53f3ae;
+    background: #103e38;
+    border-color: #176650;
+}
+
+.mute-close {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+
+    background: #2b3e58;
+    color: white;
+
+    border: none;
+    border-radius: 14px;
+
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.mute-close:hover {
+    background: #3c5575;
+}
+
+.conversation-mute-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: #ffffff0a;
+
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.conversation-mute-icon:hover {
+    background: #ffffff20;
+}
+
+.conversation-mute-icon.muted {
+    background: #ff52521a;
+}
+
+.mute-feedback {
+    color: #50e8ab;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .mute-dialog {
+        width: 94vw;
+        padding: 18px;
+    }
+
+    .mute-option {
+        padding: 13px;
+        font-size: 14px;
+    }
+}

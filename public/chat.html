@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>المصمّمين | المحادثات</title>
+
+    <link rel="stylesheet" href="chat.css">
+
+    <link rel="stylesheet" href="roles.css">
+
+    <link rel="icon" href="/images/icon-192.png">
+
+    
+
+    <meta name="theme-color" content="#050810">
+
+<link rel="stylesheet" href="groups.css">
+<link rel="stylesheet" href="groupAdmin.css">
+<link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="presence.css">
+<link rel="stylesheet" href="media.css">
+<link rel="stylesheet" href="voice.css">
+<link rel="stylesheet" href="reactions.css">
+<link rel="stylesheet" href="stickers.css">
+<link rel="stylesheet" href="messageActions.css">
+<link rel="stylesheet" href="replyPin.css">
+<link rel="stylesheet" href="forward.css">
+<link rel="stylesheet" href="typing.css">
+<link rel="stylesheet" href="readReceipts.css">
+<link rel="stylesheet" href="notifications.css">
+<link rel="stylesheet" href="unread.css">
+<link rel="stylesheet" href="desktopNotifications.css">
+<link rel="stylesheet" href="notificationMute.css">
+<script src="/accountAccess.js"></script>
+<link rel="stylesheet" href="announcements.css">
+<link rel="stylesheet" href="sendAnnouncement.css">
+
+<script defer src="/maintenanceGuard.js"></script>
+    <link rel="stylesheet" href="/mobile.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/images/icon-192.png">
+<link rel="stylesheet" href="/designersInstall.css">
+<script defer src="/designersInstall.js"></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+
+                <img src="/images/icon-192.png"
+                     class="logo"
+                     alt="المصمّمين">
+
+                <h2>المصمّمين</h2>
+
+                <button id="menuBtn" aria-label="القائمة">
+                    ☰
+                </button>
+
+            </div>
+
+            <!-- Profile -->
+
+            <div class="profile">
+
+                <div class="avatar" id="avatar">
+                    M
+                </div>
+
+                <div>
+
+                    <div id="myRole"></div>
+
+                    <h3 id="fullName"></h3>
+
+                    <p id="username"></p>
+
+                </div>
+
+            </div>
+
+            <!-- Search -->
+
+            <div class="search">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="ابحث باسم المستخدم..."
+                       autocomplete="off">
+
+            </div>
+
+            <!-- Actions -->
+
+            <div class="actions">
+
+                <button id="newChat">
+                    + محادثة
+                </button>
+
+                <button id="newGroup">
+                    + مجموعة
+                </button>
+
+            </div>
+
+            <!-- Chat List -->
+
+            <div class="chat-list" id="chatList">
+
+                <p class="empty-list">
+                    لا توجد محادثات بعد
+                </p>
+
+            </div>
+
+            <!-- Logout -->
+
+            <button id="logoutBtn">
+                تسجيل الخروج
+            </button>
+
+        </aside>
+
+        <!-- Main Chat Area -->
+
+        <main class="chat-area">
+
+            <div class="welcome" id="welcome">
+
+                <img src="/images/icon-512.png"
+                     class="welcome-logo"
+                     alt="شعار المصمّمين">
+
+                <h1>مرحباً بك في المصمّمين</h1>
+
+                <p>
+                    اختر محادثة أو ابدأ محادثة جديدة
+                </p>
+
+                <button id="startChat">
+                    بدء محادثة جديدة
+                </button>
+
+            </div>
+
+            <!-- Chat Window -->
+
+            <div class="chat-window hidden"
+                 id="chatWindow">
+
+                <div class="chat-header">
+
+                    <button id="backBtn">
+                        →
+                    </button>
+
+                    <div class="avatar" id="chatAvatar">
+                        M
+                    </div>
+
+                    <div>
+
+                        <h3 id="chatName"></h3>
+
+                        <div id="chatRole"></div>
+
+                        <p id="chatStatus"></p>
+
+                    </div>
+
+                </div>
+
+                <!-- Messages -->
+
+                <div class="messages" id="messages">
+
+                </div>
+
+                <!-- Message Input -->
+
+                <form class="message-box"
+                      id="messageForm">
+
+                    <button type="button"
+                            id="attachBtn">
+                        📎
+                    </button>
+
+                    <input type="text"
+                           id="messageInput"
+                           placeholder="اكتب رسالة..."
+                           maxlength="2000"
+                           autocomplete="off"
+                           required>
+
+                    <button type="submit"
+                            class="send-btn">
+                        إرسال
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Main Menu -->
+
+    <div class="menu hidden" id="menu">
+
+        <button id="profileBtn">
+            👤 الملف الشخصي
+        </button>
+
+        <button id="settingsBtn">
+            ⚙️ الإعدادات
+        </button>
+
+        <button id="adminPanelBtn" class="hidden">
+            🦅 لوحة الإدارة
+        </button>
+
+        <button id="closeMenu">
+            إغلاق
+        </button>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="chat.js"></script>
+
+<script src="groups-ui.js"></script>
+<script src="groupChat.js"></script>
+<script src="groupAdmin.js"></script>
+<script src="profile.js"></script>
+<script src="presence.js"></script>
+<script src="media.js"></script>
+<script src="voice.js"></script>
+<script src="reactions.js"></script>
+<script src="stickers.js"></script>
+<script src="messageActions.js"></script>
+<script src="replyPin.js"></script>
+<script src="forward.js"></script>
+<script src="typing.js"></script>
+<script src="readReceipts.js"></script>
+<script src="notifications.js"></script>
+<script src="unread.js"></script>
+<script src="desktopNotifications.js"></script>
+<script src="notificationMute.js"></script>
+<script src="creatorPanel.js"></script>
+<script src="announcements.js"></script>
+<script src="sendAnnouncement.js"></script>
+    <script src="/mobile.js"></script>
+</body>
+
+</html>

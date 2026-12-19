@@ -1,0 +1,76 @@
+#desktopNotificationBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 14px 16px;
+    margin-bottom: 8px;
+
+    background: #162b46;
+    border: 1px solid #29486b;
+    border-radius: 14px;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#desktopNotificationBtn:hover {
+    background: #203f65;
+    border-color: #00aaff;
+}
+
+.desktop-notification-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.desktop-notification-switch {
+    position: relative;
+
+    width: 46px;
+    height: 25px;
+
+    border-radius: 30px;
+    background: #53647b;
+
+    flex-shrink: 0;
+    transition: 0.3s;
+}
+
+.desktop-notification-switch::after {
+    content: "";
+
+    position: absolute;
+
+    width: 19px;
+    height: 19px;
+
+    top: 3px;
+    left: 3px;
+
+    background: white;
+    border-radius: 50%;
+
+    transition: 0.3s;
+}
+
+.desktop-notification-switch.enabled {
+    background: linear-gradient(
+        135deg,
+        #0066ff,
+        #00c6ff
+    );
+
+    box-shadow: 0 0 12px #009dff55;
+}
+
+.desktop-notification-switch.enabled::after {
+    transform: translateX(21px);
+}

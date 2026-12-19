@@ -1,0 +1,167 @@
+.ban-management {
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #393234;
+}
+
+.ban-management h3 {
+    color: #ff7474;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.ban-status-box {
+    padding: 14px;
+    border-radius: 13px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.ban-status-box.active-account {
+    background: #103629;
+    border: 1px solid #205c45;
+    color: #5bf0ac;
+}
+
+.ban-status-box.banned-account {
+    background: #401a23;
+    border: 1px solid #803040;
+    color: #ff8585;
+}
+
+.ban-management label {
+    display: block;
+    color: #c5ccda;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.ban-duration-select {
+    width: 100%;
+    background: #10141d;
+    border: 1px solid #383e4c;
+    border-radius: 12px;
+    color: white;
+    padding: 14px;
+    font-size: 15px;
+    margin-bottom: 16px;
+    outline: none;
+    cursor: pointer;
+}
+
+.ban-duration-select:focus {
+    border-color: #ff6363;
+}
+
+.ban-reason-input {
+    width: 100%;
+    min-height: 95px;
+    padding: 14px;
+
+    background: #10141d;
+    color: white;
+
+    border: 1px solid #383e4c;
+    border-radius: 13px;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.ban-reason-input:focus {
+    border-color: #ff6363;
+}
+
+.ban-character-count {
+    display: block;
+    text-align: left;
+    direction: ltr;
+    color: #8994a9;
+    font-size: 12px;
+    margin: 7px 0 16px;
+}
+
+.ban-action-button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 13px;
+    border: none;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: 0.25s;
+}
+
+.ban-action-button:hover {
+    transform: translateY(-2px);
+}
+
+.ban-action-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ban-user-button {
+    background: linear-gradient(
+        135deg,
+        #ff4141,
+        #b30027
+    );
+
+    color: white;
+}
+
+.ban-user-button:hover {
+    box-shadow: 0 5px 20px #ff303040;
+}
+
+.unban-user-button {
+    background: linear-gradient(
+        135deg,
+        #00b879,
+        #007d55
+    );
+
+    color: white;
+}
+
+.force-logout-button {
+    background: #3c2d16;
+    border: 1px solid #8f6326;
+    color: #ffbf62;
+}
+
+.ban-action-feedback {
+    text-align: center;
+    padding: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ban-management [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .ban-management {
+        margin-top: 18px;
+    }
+
+    .ban-action-button {
+        font-size: 14px;
+        padding: 13px;
+    }
+}

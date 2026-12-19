@@ -1,0 +1,370 @@
+/* Sticker Button */
+
+.sticker-btn {
+    background: transparent;
+
+    font-size: 22px;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.sticker-btn:hover {
+    background: #23446d;
+
+    transform: scale(1.15);
+}
+
+/* Sticker Window */
+
+.sticker-dialog {
+    width: 490px;
+    max-width: 94vw;
+    max-height: 85dvh;
+
+    margin: auto;
+
+    padding: 22px;
+
+    background: #0b1426;
+
+    color: white;
+
+    border: 1px solid #26436a;
+
+    border-radius: 22px;
+
+    overflow-y: auto;
+
+    box-shadow: 0 20px 70px #00000099;
+
+    animation: stickerOpen 0.25s ease;
+}
+
+.sticker-dialog::backdrop {
+    background: #000000aa;
+
+    backdrop-filter: blur(5px);
+}
+
+.sticker-dialog h2 {
+    text-align: center;
+
+    margin-bottom: 18px;
+}
+
+.sticker-dialog h3 {
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.sticker-dialog p {
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    margin: 10px 0;
+}
+
+/* Navigation */
+
+.sticker-tabs {
+    display: flex;
+
+    gap: 7px;
+
+    overflow-x: auto;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #263b5d;
+}
+
+.sticker-tabs button {
+    background: #17263f;
+
+    color: white;
+
+    padding: 10px 13px;
+
+    border-radius: 12px;
+
+    white-space: nowrap;
+
+    font-size: 13px;
+}
+
+.sticker-tabs button:hover,
+.sticker-tabs button.active {
+    background: #0066ff;
+}
+
+/* Sticker Grid */
+
+.sticker-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.sticker-item {
+    position: relative;
+
+    border-radius: 15px;
+
+    background: #14223a;
+
+    padding: 8px;
+
+    transition: 0.25s;
+}
+
+.sticker-item:hover {
+    background: #203c64;
+
+    transform: scale(1.05);
+}
+
+.sticker-item img {
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    object-fit: contain;
+
+    cursor: pointer;
+}
+
+.sticker-favorite {
+    position: absolute;
+
+    top: 2px;
+    left: 2px;
+
+    font-size: 15px;
+
+    background: #00000055;
+
+    color: white;
+
+    border-radius: 50%;
+
+    width: 27px;
+    height: 27px;
+}
+
+/* Sticker Packs */
+
+.sticker-pack {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px;
+
+    margin-top: 10px;
+
+    border-radius: 14px;
+
+    background: #15243e;
+}
+
+.sticker-pack-name {
+    font-size: 15px;
+
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+}
+
+.sticker-pack button {
+    background: #0066ff;
+
+    color: white;
+
+    padding: 9px 14px;
+
+    border-radius: 10px;
+}
+
+/* Inputs */
+
+.sticker-dialog input:not([type="checkbox"]),
+.sticker-dialog textarea {
+    width: 100%;
+
+    padding: 13px;
+
+    margin: 8px 0;
+
+    border-radius: 12px;
+
+    background: #15243e;
+
+    color: white;
+
+    outline: none;
+
+    border: 1px solid #2b4265;
+
+    font-size: 16px;
+}
+
+.sticker-dialog textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.sticker-dialog label {
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 14px;
+}
+
+.sticker-dialog input[type="checkbox"] {
+    accent-color: #0066ff;
+
+    width: 17px;
+    height: 17px;
+
+    vertical-align: middle;
+}
+
+/* Buttons */
+
+.sticker-primary {
+    width: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #0066ff,
+        #009dff
+    );
+
+    color: white;
+
+    padding: 14px;
+
+    margin-top: 12px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+}
+
+.sticker-secondary {
+    width: 100%;
+
+    background: #20324e;
+
+    color: #b5d7ff;
+
+    padding: 13px;
+
+    margin-top: 10px;
+
+    border-radius: 12px;
+}
+
+.sticker-danger {
+    width: 100%;
+
+    background: #391a24;
+
+    color: #ff647c;
+
+    padding: 13px;
+
+    margin-top: 10px;
+
+    border-radius: 12px;
+}
+
+/* Stickers Inside Messages */
+
+.sent.sticker-message,
+.received.sticker-message {
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+    padding: 5px;
+}
+
+.chat-sticker {
+    width: 165px;
+
+    max-width: 100%;
+
+    height: 165px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 6px 0;
+}
+
+@keyframes stickerOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sticker-dialog {
+        padding: 16px;
+    }
+
+    .sticker-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chat-sticker {
+        width: 135px;
+        height: 135px;
+    }
+
+    .sticker-btn {
+        width: 29px;
+        font-size: 19px;
+    }
+
+    .message-box {
+        gap: 3px;
+    }
+
+    .message-box .send-btn {
+        padding: 12px 9px;
+    }
+
+}

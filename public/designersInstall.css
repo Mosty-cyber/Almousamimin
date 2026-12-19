@@ -1,0 +1,24 @@
+/* Designers install v1 */
+
+#designersInstall[hidden]{display:none!important}
+#designersInstall,#designersInstallHelp button{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ width:100%;min-height:46px;box-sizing:border-box;margin:10px 0;
+ padding:10px 14px;color:#dbf4ff;background:linear-gradient(120deg,#11396b,#09537e);
+ border:1px solid #338bca;border-radius:14px;cursor:pointer;font:bold 15px Arial,sans-serif;direction:rtl
+}
+#designersInstall span{font-size:21px;color:#8adeff}
+#designersInstall:hover,#designersInstallHelp button:hover{background:#11558c}
+#designersInstall:focus-visible,#designersInstallHelp button:focus-visible{outline:3px solid #8adeff}
+#designersInstallHelp{margin:auto;width:min(410px,92vw);max-height:85dvh;overflow:auto;
+ box-sizing:border-box;padding:24px;border:1px solid #345e91;border-radius:24px;
+ background:linear-gradient(145deg,#172f52,#081327);color:#f1f7ff;text-align:right;
+ font:16px/1.7 Arial,sans-serif}
+#designersInstallHelp::backdrop{background:#020819c9}
+#designersInstallHelp img{border-radius:16px;display:block;margin:auto}
+#designersInstallHelp h2{font-size:21px;text-align:center;margin:12px 0;color:white}
+#designersInstallHelp ol{padding-inline-start:24px;list-style:decimal}
+#designersInstallHelp li{margin-bottom:9px}
+#designersInstallHelp li::marker{color:#72d5ff;font-weight:bold}
+#designersInstallHelp p{color:#bdcfe7;font-size:14px;margin:15px 0}
+#designersInstallHelp button{margin-bottom:0}

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>الحساب محظور | المصمّمين</title>
+
+    <link rel="icon" href="/images/logo.jpeg">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: radial-gradient(
+                circle at center,
+                #36101b,
+                #100a11 55%,
+                #06070a
+            );
+
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .ban-card {
+            width: 100%;
+            max-width: 470px;
+
+            padding: 35px 28px;
+
+            background: linear-gradient(
+                145deg,
+                #1b151d,
+                #0c1019
+            );
+
+            border: 1px solid #75283b;
+            border-radius: 28px;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 100px #00000090,
+                0 0 50px #ff003315;
+
+            animation: appear 0.5s ease;
+        }
+
+        .app-logo {
+            width: 95px;
+            height: 95px;
+
+            object-fit: cover;
+            border-radius: 25px;
+
+            border: 2px solid #ff465d;
+
+            box-shadow:
+                0 0 30px #ff003335;
+
+            margin-bottom: 14px;
+        }
+
+        .app-name {
+            color: #ffffff;
+            font-size: 23px;
+            margin-bottom: 24px;
+        }
+
+        .ban-icon {
+            font-size: 58px;
+            margin-bottom: 18px;
+        }
+
+        .ban-title {
+            color: #ff5269;
+            font-size: 26px;
+            margin-bottom: 14px;
+        }
+
+        .ban-description {
+            color: #aeb3c2;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .reason-box {
+            background: #321622;
+            border: 1px solid #6a2639;
+
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+        }
+
+        .reason-box h3 {
+            color: #ff8b99;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .reason-box p {
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .countdown-title {
+            color: #c7cbd8;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            direction: ltr;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .time-box {
+            background: #0b0e16;
+            padding: 16px 5px;
+            border: 1px solid #4b2835;
+            border-radius: 15px;
+        }
+
+        .time-box strong {
+            display: block;
+            color: #ff536b;
+            font-size: 28px;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 7px;
+        }
+
+        .time-box span {
+            font-size: 12px;
+            color: #adb4c6;
+        }
+
+        .permanent-ban {
+            background: #4b1421;
+            color: #ff8192;
+            border: 1px solid #932f45;
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #ff3e56,
+                #ad0026
+            );
+
+            border: none;
+            border-radius: 14px;
+
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px #ff003345;
+        }
+
+        .ban-footer {
+            margin-top: 24px;
+            color: #858b9d;
+            font-size: 13px;
+        }
+
+        #connectionMessage {
+            color: #ffbd65;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        #connectionMessage:empty {
+            display: none;
+        }
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .ban-card {
+                padding: 26px 17px;
+            }
+
+            .ban-title {
+                font-size: 23px;
+            }
+
+            .time-box strong {
+                font-size: 23px;
+            }
+
+            .countdown {
+                gap: 7px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .ban-card {
+                animation: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="ban-card">
+
+        <img
+            src="/images/logo.jpeg"
+            alt="المصمّمين"
+            class="app-logo"
+        >
+
+        <h2 class="app-name">المصمّمين</h2>
+
+        <div class="ban-icon" id="banIcon">🚫</div>
+
+        <h1 class="ban-title" id="banTitle">
+            جاري التحقق من الحساب
+        </h1>
+
+        <p class="ban-description" id="banDescription">
+            يرجى الانتظار...
+        </p>
+
+        <div class="reason-box" id="reasonBox" hidden>
+
+            <h3>سبب الحظر</h3>
+
+            <p id="banReason"></p>
+
+        </div>
+
+        <div id="temporaryBan" hidden>
+
+            <p class="countdown-title">
+                الوقت المتبقي لانتهاء الحظر
+            </p>
+
+            <div class="countdown">
+
+                <div class="time-box">
+                    <strong id="days">00</strong>
+                    <span>يوم</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="hours">00</strong>
+                    <span>ساعة</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="minutes">00</strong>
+                    <span>دقيقة</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="seconds">00</strong>
+                    <span>ثانية</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            class="permanent-ban"
+            id="permanentBan"
+            hidden
+        >
+            ⛔ حظر دائم
+        </div>
+
+        <p id="connectionMessage"></p>
+
+        <a
+            href="/index.html"
+            class="login-btn"
+            id="backToLogin"
+        >
+            العودة إلى تسجيل الدخول
+        </a>
+
+        <p class="ban-footer">
+            إدارة المصمّمين © 2026
+        </p>
+
+    </main>
+
+    <script>
+
+        let currentBan = null;
+        let serverOffset = 0;
+        let checking = false;
+        let verifiedBan = false;
+
+        const title =
+            document.getElementById("banTitle");
+
+        const description =
+            document.getElementById("banDescription");
+
+        const reason =
+            document.getElementById("banReason");
+
+        const reasonBox =
+            document.getElementById("reasonBox");
+
+        const temporary =
+            document.getElementById("temporaryBan");
+
+        const permanent =
+            document.getElementById("permanentBan");
+
+        const connectionMessage =
+            document.getElementById("connectionMessage");
+
+        function formatNumber(number) {
+
+            return String(number).padStart(2, "0");
+        }
+
+        function updateCountdown() {
+
+            if (!currentBan) return;
+
+            if (currentBan.expiresAt === null) return;
+
+            const remaining = Math.max(
+                0,
+                currentBan.expiresAt -
+                (Date.now() + serverOffset)
+            );
+
+            const totalSeconds =
+                Math.ceil(remaining / 1000);
+
+            const days =
+                Math.floor(totalSeconds / 86400);
+
+            const hours =
+                Math.floor((totalSeconds % 86400) / 3600);
+
+            const minutes =
+                Math.floor((totalSeconds % 3600) / 60);
+
+            const seconds =
+                totalSeconds % 60;
+
+            document.getElementById("days")
+                .textContent = formatNumber(days);
+
+            document.getElementById("hours")
+                .textContent = formatNumber(hours);
+
+            document.getElementById("minutes")
+                .textContent = formatNumber(minutes);
+
+            document.getElementById("seconds")
+                .textContent = formatNumber(seconds);
+
+            if (remaining <= 0) {
+
+                connectionMessage.textContent =
+                    "جاري التحقق من انتهاء الحظر...";
+            }
+        }
+
+        function displayBan(ban) {
+
+            currentBan = ban;
+
+            verifiedBan = true;
+
+            serverOffset =
+                ban.serverTime - Date.now();
+
+            title.textContent = "تم حظر حسابك";
+
+            description.textContent =
+                ban.permanent
+                    ? "تم إيقاف حسابك من قبل إدارة التطبيق."
+                    : "تم إيقاف حسابك مؤقتاً من قبل إدارة التطبيق.";
+
+            reasonBox.hidden = false;
+
+            reason.textContent =
+                ban.reason || "مخالفة قوانين التطبيق";
+
+            permanent.hidden = !ban.permanent;
+
+            temporary.hidden = ban.permanent;
+
+            updateCountdown();
+        }
+
+        async function checkBan() {
+
+            if (checking) return;
+
+            checking = true;
+
+            try {
+
+                const response = await fetch(
+                    "/account-access-status",
+                    {
+                        credentials: "same-origin",
+                        cache: "no-store"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Connection failed");
+                }
+
+                const data = await response.json();
+
+                connectionMessage.textContent = "";
+
+                if (data.banned && data.ban) {
+
+                    displayBan(data.ban);
+
+                    return;
+                }
+
+                currentBan = null;
+
+                reasonBox.hidden = true;
+                temporary.hidden = true;
+                permanent.hidden = true;
+
+                document.getElementById("banIcon")
+                    .textContent = "✅";
+
+                title.style.color = "#47e59b";
+
+                title.textContent = data.expired
+                    ? "انتهى الحظر"
+                    : "العودة إلى تسجيل الدخول";
+
+                description.textContent =
+                    "يمكنك تسجيل الدخول للتحقق من حالة حسابك.";
+
+                if (verifiedBan || data.expired) {
+
+                    setTimeout(() => {
+
+                        location.replace("/index.html");
+
+                    }, 2000);
+                }
+
+            } catch (error) {
+
+                connectionMessage.textContent =
+                    "تعذر الاتصال بالسيرفر، جاري إعادة المحاولة.";
+
+            } finally {
+
+                checking = false;
+            }
+        }
+
+        checkBan();
+
+        setInterval(updateCountdown, 1000);
+
+        setInterval(checkBan, 5000);
+
+    </script>
+
+</body>
+
+</html>

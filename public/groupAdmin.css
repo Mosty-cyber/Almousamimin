@@ -1,0 +1,144 @@
+.admin-dialog {
+    width: 400px;
+    max-width: 92%;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 25px;
+
+    background: #0b1426;
+    color: white;
+
+    border: 1px solid #254575;
+    border-radius: 22px;
+
+    box-shadow: 0 20px 70px #00000099;
+
+    overflow-y: auto;
+}
+
+.admin-dialog::backdrop {
+    background: #000000bb;
+    backdrop-filter: blur(6px);
+}
+
+.admin-dialog h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.admin-dialog p {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
+
+.admin-action {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 9px;
+
+    background: #15243e;
+    color: white;
+
+    text-align: right;
+    font-size: 15px;
+
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+.admin-action:hover {
+    background: #0066ff;
+    transform: translateY(-2px);
+}
+
+.admin-action.danger {
+    background: #371923;
+    color: #ff647c;
+}
+
+.admin-action.danger:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.admin-action.success {
+    background: #103427;
+    color: #35e89c;
+}
+
+.admin-action.success:hover {
+    background: #059669;
+    color: white;
+}
+
+.admin-action.gold {
+    background: #352a12;
+    color: #FFD700;
+}
+
+.admin-action.gold:hover {
+    background: #785b08;
+}
+
+.admin-action:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.admin-close {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+
+    background: #25334b;
+    color: white;
+
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.manage-member {
+    background: #123465;
+    color: #70c4ff;
+
+    padding: 8px 12px;
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+.manage-member:hover {
+    background: #0066ff;
+    color: white;
+}
+
+.admin-dialog select {
+    width: 100%;
+    padding: 14px;
+
+    border-radius: 12px;
+    background: #17263f;
+
+    color: white;
+
+    border: 1px solid #38547c;
+
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+
+    .admin-dialog {
+        padding: 18px;
+    }
+
+    .admin-action {
+        padding: 13px;
+    }
+
+}

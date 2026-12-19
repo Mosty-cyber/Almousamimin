@@ -1,0 +1,64 @@
+.read-receipt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    direction: ltr;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    margin: 4px 6px;
+
+    user-select: none;
+    cursor: default;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.read-receipt.sent {
+    color: #8496ad;
+}
+
+.read-receipt.read {
+    color: #00bfff;
+
+    text-shadow:
+        0 0 8px rgba(0, 191, 255, 0.45);
+
+    letter-spacing: -3px;
+
+    padding-right: 3px;
+}
+
+.read-receipt.just-read {
+    animation: receiptPop 0.35s ease;
+}
+
+@keyframes receiptPop {
+
+    0% {
+        transform: scale(0.7);
+        opacity: 0.4;
+    }
+
+    60% {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .read-receipt {
+        font-size: 14px;
+    }
+}

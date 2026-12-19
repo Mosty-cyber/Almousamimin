@@ -1,0 +1,200 @@
+/* Message Options Button */
+
+.message-options-btn {
+    background: transparent;
+
+    color: #dbeafe;
+
+    font-size: 19px;
+
+    padding: 3px 9px;
+
+    border-radius: 9px;
+
+    margin-top: 5px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.message-options-btn:hover {
+    background: #ffffff22;
+}
+
+/* Message Actions Menu */
+
+.message-action-dialog {
+    width: 340px;
+
+    max-width: 92vw;
+
+    max-height: 85dvh;
+
+    margin: auto;
+
+    padding: 20px;
+
+    background: #0e192c;
+
+    color: white;
+
+    border: 1px solid #284368;
+
+    border-radius: 22px;
+
+    box-shadow: 0 20px 60px #00000099;
+
+    overflow-y: auto;
+
+    animation: actionOpen 0.2s ease;
+}
+
+.message-action-dialog::backdrop {
+    background: #00000099;
+
+    backdrop-filter: blur(5px);
+}
+
+.message-action-dialog h3 {
+    text-align: center;
+
+    margin-bottom: 15px;
+}
+
+.action-item {
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 8px;
+
+    background: #152641;
+
+    color: white;
+
+    font-size: 15px;
+
+    border-radius: 13px;
+
+    text-align: right;
+
+    transition: 0.2s;
+}
+
+.action-item:hover {
+    background: #0066ff;
+}
+
+.action-item.delete {
+    background: #351a26;
+
+    color: #ff647c;
+}
+
+.action-item.delete:hover {
+    background: #dc2626;
+
+    color: white;
+}
+
+.action-item.cancel {
+    background: #26354d;
+
+    justify-content: center;
+}
+
+.action-item:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Edit Message */
+
+.edit-message-input {
+    width: 100%;
+
+    min-height: 120px;
+
+    padding: 15px;
+
+    background: #111f36;
+
+    border: 1px solid #31517d;
+
+    border-radius: 13px;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+.edit-message-input:focus {
+    border-color: #0066ff;
+
+    box-shadow: 0 0 10px #0066ff44;
+}
+
+/* Edited Message */
+
+.edited-label {
+    display: inline-block;
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+
+    opacity: 0.8;
+
+    margin-top: 5px;
+}
+
+/* Deleted Message */
+
+.deleted-message {
+    opacity: 0.75;
+
+    font-style: italic;
+
+    background: #182235 !important;
+
+    border: 1px dashed #40506b !important;
+
+    box-shadow: none !important;
+}
+
+.deleted-message p {
+    color: #a6b4c9;
+}
+
+.deleted-message .message-reactions,
+.deleted-message .add-reaction-btn,
+.deleted-message .message-options-btn {
+    display: none;
+}
+
+/* Animation */
+
+@keyframes actionOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}

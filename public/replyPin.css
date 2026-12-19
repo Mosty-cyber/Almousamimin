@@ -1,0 +1,256 @@
+/* ==========================
+   Reply Preview
+========================== */
+
+.reply-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    background: #12243d;
+
+    border-right: 4px solid #008cff;
+
+    padding: 12px 18px;
+
+    margin: 0 12px 8px;
+
+    border-radius: 12px;
+
+    flex-shrink: 0;
+}
+
+.reply-preview-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.reply-preview-info strong {
+    display: block;
+
+    color: #00c3ff;
+
+    font-size: 14px;
+
+    margin-bottom: 5px;
+}
+
+.reply-preview-info p {
+    color: #cbd5e1;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.reply-cancel {
+    background: transparent;
+
+    color: #ff647c;
+
+    font-size: 23px;
+
+    padding: 5px 10px;
+}
+
+/* ==========================
+   Quoted Messages
+========================== */
+
+.quoted-message {
+    display: block;
+
+    width: 100%;
+
+    background: #00000030;
+
+    color: white;
+
+    padding: 10px 13px;
+
+    border-right: 3px solid #60d5ff;
+
+    border-radius: 10px;
+
+    margin: 8px 0;
+
+    text-align: right;
+
+    cursor: pointer;
+}
+
+.quoted-message:hover {
+    background: #00000050;
+}
+
+.quoted-message strong {
+    display: block;
+
+    color: #8be2ff;
+
+    font-size: 13px;
+
+    margin-bottom: 4px;
+}
+
+.quoted-message p {
+    font-size: 13px;
+
+    color: #e2e8f0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    display: -webkit-box;
+
+    line-clamp: 2;
+
+    -webkit-line-clamp: 2;
+
+    -webkit-box-orient: vertical;
+}
+
+/* ==========================
+   Pinned Message
+========================== */
+
+.pinned-bar {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    background: #102744;
+
+    border-bottom: 1px solid #1e4d80;
+
+    border-right: 4px solid #FFD700;
+
+    padding: 12px 18px;
+
+    flex-shrink: 0;
+}
+
+.pinned-content {
+    flex: 1;
+
+    min-width: 0;
+
+    cursor: pointer;
+
+    background: transparent;
+
+    text-align: right;
+}
+
+.pinned-content strong {
+    display: block;
+
+    color: #FFD700;
+
+    font-size: 14px;
+
+    margin-bottom: 5px;
+}
+
+.pinned-content p {
+    color: white;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    font-size: 14px;
+}
+
+.unpin-btn {
+    background: #ffffff11;
+
+    color: #ff647c;
+
+    padding: 8px;
+
+    border-radius: 9px;
+
+    font-size: 18px;
+}
+
+/* ==========================
+   Message Buttons
+========================== */
+
+.reply-message-btn,
+.pin-message-btn {
+    background: #ffffff15;
+
+    border-radius: 10px;
+
+    color: white;
+
+    padding: 5px 9px;
+
+    margin: 5px 3px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.reply-message-btn:hover {
+    background: #0066ff;
+}
+
+.pin-message-btn:hover {
+    background: #8a6a14;
+}
+
+/* ==========================
+   Highlight Message
+========================== */
+
+.message-highlight {
+    animation: highlightMessage 1.8s ease;
+}
+
+@keyframes highlightMessage {
+
+    0% {
+        box-shadow: 0 0 0 transparent;
+    }
+
+    40% {
+        box-shadow: 0 0 25px #FFD700;
+    }
+
+    100% {
+        box-shadow: 0 0 0 transparent;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .reply-preview {
+        padding: 10px;
+        margin: 0 7px 5px;
+    }
+
+    .pinned-bar {
+        padding: 10px;
+    }
+
+}

@@ -1,0 +1,377 @@
+/* ==========================
+   Microphone Button
+========================== */
+
+.voice-button {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #172b48;
+    color: white;
+
+    border: 1px solid #244977;
+    border-radius: 50%;
+
+    font-size: 21px;
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition: 0.25s;
+}
+
+.voice-button:hover {
+    background: #0066ff;
+
+    box-shadow: 0 0 18px #0066ff66;
+
+    transform: scale(1.08);
+}
+
+.voice-button.recording {
+    background: #ef4444;
+
+    border-color: #ff6666;
+
+    animation: microphonePulse 1.3s infinite;
+}
+
+/* ==========================
+   Recording Window
+========================== */
+
+.voice-dialog {
+    width: 400px;
+    max-width: 92%;
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 30px;
+
+    background: #0b1426;
+    color: white;
+
+    border: 1px solid #254575;
+    border-radius: 25px;
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    box-shadow:
+        0 20px 70px #00000099,
+        0 0 30px #0066ff22;
+
+    animation: voiceOpen 0.25s ease;
+}
+
+.voice-dialog::backdrop {
+    background: #000000bb;
+    backdrop-filter: blur(7px);
+}
+
+.voice-dialog h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+/* ==========================
+   Recording Icon
+========================== */
+
+.voice-record-icon {
+    width: 90px;
+    height: 90px;
+
+    margin: 20px auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ef4444,
+        #b91c1c
+    );
+
+    border-radius: 50%;
+
+    font-size: 38px;
+
+    animation: microphonePulse 1.3s infinite;
+}
+
+/* ==========================
+   Recording Timer
+========================== */
+
+.voice-timer {
+    font-size: 38px;
+    font-weight: bold;
+
+    color: #ffffff;
+
+    direction: ltr;
+
+    letter-spacing: 3px;
+
+    margin: 20px 0;
+}
+
+.voice-status {
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+}
+
+/* ==========================
+   Sound Waves
+========================== */
+
+.voice-waves {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    height: 50px;
+
+    margin: 20px 0;
+}
+
+.voice-waves span {
+    width: 5px;
+    height: 12px;
+
+    background: #00c3ff;
+
+    border-radius: 8px;
+
+    animation: voiceWave 0.9s infinite ease-in-out;
+}
+
+.voice-waves span:nth-child(2n) {
+    animation-delay: 0.2s;
+}
+
+.voice-waves span:nth-child(3n) {
+    animation-delay: 0.4s;
+}
+
+.voice-waves span:nth-child(4n) {
+    animation-delay: 0.6s;
+}
+
+/* ==========================
+   Recording Controls
+========================== */
+
+.voice-stop,
+.voice-send,
+.voice-delete {
+    width: 100%;
+
+    padding: 15px;
+    margin-top: 12px;
+
+    border-radius: 14px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.voice-stop {
+    background: #dc2626;
+}
+
+.voice-stop:hover {
+    background: #ef4444;
+}
+
+.voice-send {
+    background: linear-gradient(
+        135deg,
+        #0066ff,
+        #009dff
+    );
+}
+
+.voice-send:hover {
+    box-shadow: 0 0 20px #0066ff66;
+}
+
+.voice-delete {
+    background: #351a26;
+    color: #ff647c;
+}
+
+.voice-delete:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.voice-dialog button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* ==========================
+   Voice Messages
+========================== */
+
+.voice-message {
+    width: 290px;
+    max-width: 100%;
+
+    background: #00000022;
+
+    padding: 12px;
+
+    border-radius: 15px;
+
+    margin-top: 8px;
+}
+
+.voice-message audio,
+.voice-dialog audio {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 10px 0;
+
+    height: 45px;
+}
+
+.voice-message-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+}
+
+.voice-speed {
+    background: #ffffff22;
+
+    color: white;
+
+    padding: 6px 12px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+.voice-speed:hover {
+    background: #0066ff;
+}
+
+/* ==========================
+   Animations
+========================== */
+
+@keyframes microphonePulse {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0 #ef444466;
+
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 18px #ef444400;
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0 #ef444400;
+
+    }
+
+}
+
+@keyframes voiceWave {
+
+    0%, 100% {
+        height: 10px;
+    }
+
+    50% {
+        height: 42px;
+    }
+
+}
+
+@keyframes voiceOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width: 768px) {
+
+    .voice-button {
+        width: 39px;
+        height: 39px;
+        font-size: 18px;
+    }
+
+    .voice-dialog {
+        padding: 20px;
+    }
+
+    .voice-message {
+        width: 230px;
+    }
+
+    .voice-timer {
+        font-size: 32px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .voice-record-icon,
+    .voice-button.recording,
+    .voice-waves span,
+    .voice-dialog {
+        animation: none;
+    }
+
+}

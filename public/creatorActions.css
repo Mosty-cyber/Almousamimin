@@ -1,0 +1,251 @@
+.manage-user-btn {
+    padding: 10px 18px;
+    background: linear-gradient(
+        135deg,
+        #483713,
+        #261d0c
+    );
+
+    color: #ffda75;
+    border: 1px solid #98732c;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.manage-user-btn:hover {
+    background: #6b4c18;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #ffbf0030;
+}
+
+.protected-account {
+    color: #ffd700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.creator-action-dialog {
+    width: 460px;
+    max-width: 94vw;
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 26px;
+
+    background: linear-gradient(
+        145deg,
+        #191b21,
+        #0b0d12
+    );
+
+    color: white;
+    border: 1px solid #806329;
+    border-radius: 25px;
+
+    direction: rtl;
+    overflow-y: auto;
+
+    box-shadow:
+        0 20px 90px #00000090,
+        0 0 35px #ffc40012;
+}
+
+.creator-action-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+}
+
+.action-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.action-header h2 {
+    color: #ffda75;
+    font-size: 20px;
+}
+
+.action-close {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #30343e;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.action-close:hover {
+    background: #db354a;
+}
+
+.action-profile {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.action-avatar {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 15px;
+
+    border: 2px solid #ffcd61;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #0055ff,
+        #00bfff
+    );
+
+    font-size: 34px;
+    font-weight: bold;
+
+    box-shadow: 0 0 22px #007bff40;
+}
+
+.action-profile h3 {
+    font-size: 22px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.action-profile p {
+    color: #5bbcff;
+    direction: ltr;
+}
+
+.action-information {
+    background: #101319;
+    border: 1px solid #292f3a;
+    border-radius: 15px;
+
+    padding: 8px 16px;
+    margin-bottom: 22px;
+}
+
+.action-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 14px 0;
+    font-size: 14px;
+
+    border-bottom: 1px solid #252a34;
+}
+
+.action-info-row:last-child {
+    border-bottom: none;
+}
+
+.action-info-row span {
+    color: #a1aabc;
+}
+
+.role-selection-title {
+    color: #ffda75;
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.creator-role-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.creator-role-option {
+    padding: 14px 8px;
+
+    border: 1px solid #323946;
+    border-radius: 12px;
+
+    background: #1a1f29;
+
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.creator-role-option:hover {
+    transform: translateY(-2px);
+    border-color: currentColor;
+}
+
+.creator-role-option.selected {
+    border-color: currentColor;
+    background: #2c2b26;
+    box-shadow: inset 0 0 12px #ffffff0c;
+}
+
+.creator-role-option:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.save-role-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe193,
+        #c58a24
+    );
+
+    color: #221600;
+    border: none;
+    border-radius: 14px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.save-role-btn:hover {
+    box-shadow: 0 0 20px #ffc40035;
+}
+
+.save-role-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.action-feedback {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    .creator-action-dialog {
+        padding: 18px;
+        width: 95vw;
+    }
+
+    .creator-role-option {
+        font-size: 13px;
+    }
+}

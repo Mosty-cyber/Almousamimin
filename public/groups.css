@@ -1,0 +1,385 @@
+/* ==========================
+   Groups Navigation
+========================== */
+
+.group-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 15px 15px;
+}
+
+.group-tabs button {
+    flex: 1;
+    padding: 12px;
+    background: #111d33;
+    color: #94a3b8;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.group-tabs button:hover {
+    background: #18345c;
+    color: white;
+}
+
+.group-tabs button.selected {
+    background: #0066ff;
+    color: white;
+    box-shadow: 0 0 12px #0066ff44;
+}
+
+/* ==========================
+   Groups List
+========================== */
+
+.groups-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 5px 10px;
+}
+
+.group-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-bottom: 7px;
+    transition: 0.3s;
+    width: 100%;
+    text-align: right;
+    color: white;
+    background: transparent;
+}
+
+.group-item:hover {
+    background: #152440;
+    transform: translateY(-2px);
+}
+
+.group-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #0055ff,
+        #00bfff
+    );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 0 12px #0066ff33;
+}
+
+.group-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.group-information h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.group-information p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* ==========================
+   Groups Dialog
+========================== */
+
+.group-dialog {
+    background: #0c1527;
+    color: white;
+
+    width: 440px;
+    max-width: 92%;
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 28px;
+
+    border: 1px solid #254575;
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 70px #00000088,
+        0 0 35px #0066ff22;
+
+    overflow-y: auto;
+
+    animation: groupOpen 0.25s ease;
+}
+
+.group-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+.group-dialog h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.group-dialog h3 {
+    margin-bottom: 12px;
+}
+
+.group-dialog label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 15px;
+    color: #cbd5e1;
+}
+
+.group-dialog input,
+.group-dialog textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid #253858;
+    background: #111e35;
+    color: white;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.group-dialog input:focus,
+.group-dialog textarea:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 12px #0066ff33;
+}
+
+.group-dialog textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.group-dialog input::placeholder,
+.group-dialog textarea::placeholder {
+    color: #64748b;
+}
+
+/* ==========================
+   Create Group Buttons
+========================== */
+
+.group-primary {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #0066ff,
+        #009dff
+    );
+
+    color: white;
+    border-radius: 13px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.group-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #0066ff44;
+}
+
+.group-primary:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.group-secondary {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+
+    background: #1b2b46;
+    color: #a8d1ff;
+
+    border-radius: 13px;
+    font-size: 15px;
+}
+
+.group-secondary:hover {
+    background: #263f66;
+}
+
+.group-cancel {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+
+    background: #301923;
+    color: #ff647c;
+
+    border-radius: 13px;
+    font-size: 15px;
+}
+
+/* ==========================
+   Group Preview
+========================== */
+
+.group-preview {
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 36px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        135deg,
+        #0066ff,
+        #00c3ff
+    );
+
+    box-shadow: 0 0 30px #0066ff55;
+}
+
+/* ==========================
+   Invite Code
+========================== */
+
+.invite-box {
+    background: #111e35;
+    border: 1px dashed #0066ff;
+
+    padding: 15px;
+    border-radius: 14px;
+
+    margin: 18px 0;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+.invite-code {
+    color: #00c3ff;
+    font-size: 15px;
+    margin-top: 10px;
+    direction: ltr;
+    user-select: all;
+}
+
+/* ==========================
+   Group Members
+========================== */
+
+.group-member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #1c2942;
+}
+
+.group-member-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.group-member-info h4 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.group-member-info p {
+    color: #94a3b8;
+    font-size: 13px;
+    direction: ltr;
+    text-align: right;
+}
+
+.group-description {
+    color: #94a3b8;
+    line-height: 1.7;
+    text-align: center;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.group-status {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #ff647c;
+}
+
+/* ==========================
+   Animation
+========================== */
+
+@keyframes groupOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width: 768px) {
+
+    .group-dialog {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .group-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .group-member {
+        flex-wrap: wrap;
+    }
+
+}

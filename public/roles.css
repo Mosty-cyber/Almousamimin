@@ -1,0 +1,291 @@
+/* =========================
+   General Role Design
+========================= */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 5px 10px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    margin-top: 5px;
+    margin-bottom: 5px;
+
+    width: fit-content;
+
+    white-space: nowrap;
+}
+
+/* =========================
+   THE CREATOR
+========================= */
+
+.role-creator {
+    background: linear-gradient(
+        110deg,
+        #392800,
+        #161000,
+        #654500,
+        #161000,
+        #392800
+    );
+
+    background-size: 300% 100%;
+
+    color: #FFD700;
+
+    border: 1px solid #FFD700;
+
+    box-shadow:
+        0 0 8px #FFD70055,
+        inset 0 0 8px #FFD70022;
+
+    text-shadow: 0 0 8px #FFD70088;
+
+    animation: creatorShine 4s linear infinite;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    direction: ltr;
+}
+
+/* Creator Name */
+
+.creator-name {
+    background: linear-gradient(
+        90deg,
+        #FFD700,
+        #FFFFFF,
+        #FFD700,
+        #FF9900,
+        #FFD700
+    );
+
+    background-size: 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    font-weight: bold;
+
+    animation: creatorShine 4s linear infinite;
+}
+
+/* Creator Avatar */
+
+.creator-avatar {
+    border: 2px solid #FFD700;
+
+    background: linear-gradient(
+        135deg,
+        #161616,
+        #003381
+    );
+
+    box-shadow:
+        0 0 10px #FFD70088,
+        0 0 20px #0066ff55;
+
+    animation: creatorGlow 2.5s ease-in-out infinite;
+}
+
+/* Verification Badge */
+
+.verified-badge {
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 17px;
+    height: 17px;
+
+    background: #009DFF;
+
+    color: white;
+
+    -webkit-text-fill-color: white;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    margin: 0 5px;
+
+    box-shadow: 0 0 10px #009DFF88;
+}
+
+/* =========================
+   Owner
+========================= */
+
+.role-owner {
+    color: #FF5252;
+    background: #FF313116;
+    border: 1px solid #FF313188;
+    box-shadow: 0 0 8px #FF313125;
+}
+
+/* =========================
+   Super Admin
+========================= */
+
+.role-superadmin {
+    color: #CE78FF;
+    background: #B026FF16;
+    border: 1px solid #B026FF88;
+    box-shadow: 0 0 8px #B026FF25;
+}
+
+/* =========================
+   Admin
+========================= */
+
+.role-admin {
+    color: #42B4FF;
+    background: #008CFF16;
+    border: 1px solid #008CFF88;
+}
+
+/* =========================
+   Moderator
+========================= */
+
+.role-moderator {
+    color: #FFAA33;
+    background: #FF880016;
+    border: 1px solid #FF880088;
+}
+
+/* =========================
+   Assistant
+========================= */
+
+.role-assistant {
+    color: #00FF88;
+    background: #00FF8816;
+    border: 1px solid #00FF8888;
+}
+
+/* =========================
+   VIP
+========================= */
+
+.role-vip {
+    color: #FFE600;
+    background: #FFE60016;
+    border: 1px solid #FFE60088;
+}
+
+/* =========================
+   Member
+========================= */
+
+.role-member {
+    color: #CBD5E1;
+    background: #FFFFFF08;
+    border: 1px solid #FFFFFF22;
+}
+
+/* =========================
+   Message Roles
+========================= */
+
+.message-author {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.creator-message {
+    background: linear-gradient(
+        135deg,
+        #1C273B,
+        #101827
+    );
+
+    border: 1px solid #FFD70077;
+
+    box-shadow: 0 0 15px #FFD70012;
+}
+
+/* =========================
+   Animations
+========================= */
+
+@keyframes creatorShine {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 150% 50%;
+    }
+
+}
+
+@keyframes creatorGlow {
+
+    0%, 100% {
+
+        box-shadow:
+            0 0 8px #FFD70066,
+            0 0 15px #0066ff44;
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 15px #FFD700BB,
+            0 0 25px #0066ff88;
+
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .role-badge {
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+
+    .role-creator {
+        letter-spacing: 0.5px;
+    }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .role-creator,
+    .creator-name,
+    .creator-avatar {
+        animation: none;
+    }
+
+}

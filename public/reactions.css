@@ -1,0 +1,324 @@
+/* ==========================
+   Emoji Button
+========================== */
+
+.emoji-button {
+    width: 40px;
+    height: 40px;
+
+    background: transparent;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 24px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition: 0.25s;
+}
+
+.emoji-button:hover {
+    background: #203754;
+    transform: scale(1.15);
+}
+
+/* ==========================
+   Emoji Picker
+========================== */
+
+.emoji-picker {
+    position: fixed;
+
+    width: 350px;
+    max-width: 94vw;
+    max-height: 360px;
+
+    background: #0e192c;
+
+    border: 1px solid #284368;
+    border-radius: 20px;
+
+    padding: 16px;
+
+    box-shadow: 0 15px 50px #00000099;
+
+    z-index: 2000;
+
+    overflow-y: auto;
+
+    animation: emojiOpen 0.2s ease;
+}
+
+.emoji-picker h3 {
+    color: white;
+
+    margin-bottom: 15px;
+
+    font-size: 16px;
+}
+
+.emoji-grid {
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 5px;
+}
+
+.emoji-item {
+    background: transparent;
+
+    font-size: 24px;
+
+    padding: 7px 2px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.emoji-item:hover {
+    background: #223c60;
+    transform: scale(1.2);
+}
+
+/* ==========================
+   Reaction Popup
+========================== */
+
+.reaction-popup {
+    position: fixed;
+
+    display: grid;
+
+    grid-template-columns: repeat(6, 1fr);
+
+    gap: 6px;
+
+    padding: 12px;
+
+    background: #101c30;
+
+    border: 1px solid #31517d;
+
+    border-radius: 22px;
+
+    box-shadow: 0 15px 45px #00000099;
+
+    z-index: 3000;
+
+    max-width: 95vw;
+
+    animation: reactionOpen 0.2s ease;
+}
+
+.reaction-option {
+    background: transparent;
+
+    font-size: 26px;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.reaction-option:hover {
+    background: #23446d;
+
+    transform: translateY(-5px) scale(1.3);
+}
+
+/* ==========================
+   Message Reactions
+========================== */
+
+.message-reactions {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 8px;
+}
+
+.message-reactions:empty {
+    display: none;
+}
+
+.reaction-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    background: #00000040;
+
+    color: white;
+
+    border: 1px solid #ffffff22;
+
+    border-radius: 20px;
+
+    padding: 4px 9px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.reaction-badge:hover {
+    transform: scale(1.1);
+
+    background: #275383;
+}
+
+.reaction-badge.mine {
+    background: #0066ff55;
+
+    border: 1px solid #66c5ff;
+
+    box-shadow: 0 0 8px #0066ff33;
+}
+
+.reaction-count {
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: white;
+}
+
+/* ==========================
+   Add Reaction Button
+========================== */
+
+.add-reaction-btn {
+    background: #ffffff15;
+
+    border: 1px solid #ffffff15;
+
+    padding: 4px 8px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    color: white;
+
+    cursor: pointer;
+
+    margin-top: 5px;
+
+    opacity: 0.65;
+}
+
+.add-reaction-btn:hover {
+    background: #ffffff35;
+
+    opacity: 1;
+}
+
+/* ==========================
+   Animations
+========================== */
+
+@keyframes emojiOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes reactionOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width: 768px) {
+
+    .emoji-button {
+        width: 30px;
+        height: 34px;
+        font-size: 21px;
+    }
+
+    .emoji-picker {
+        width: 320px;
+        padding: 12px;
+    }
+
+    .emoji-grid {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .emoji-item {
+        font-size: 22px;
+    }
+
+    .reaction-option {
+        width: 35px;
+        height: 35px;
+        font-size: 23px;
+    }
+
+    .reaction-popup {
+        gap: 4px;
+    }
+
+    .message-box {
+        gap: 5px;
+        padding: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .emoji-picker,
+    .reaction-popup {
+        animation: none;
+    }
+
+}

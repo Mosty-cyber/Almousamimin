@@ -1,0 +1,411 @@
+/* ==========================
+   Media Window
+========================== */
+
+.media-dialog {
+    width: 430px;
+    max-width: 94%;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 25px;
+
+    background: #0b1426;
+    color: white;
+
+    border: 1px solid #254575;
+    border-radius: 24px;
+
+    overflow-y: auto;
+
+    box-shadow:
+        0 20px 70px #00000088,
+        0 0 35px #0066ff22;
+
+    animation: mediaOpen 0.25s ease;
+}
+
+.media-dialog::backdrop {
+    background: #000000bb;
+    backdrop-filter: blur(7px);
+}
+
+.media-dialog h2 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+/* ==========================
+   Attachment Options
+========================== */
+
+.media-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.media-option {
+    background: #14223a;
+    border: 1px solid #263b5d;
+
+    border-radius: 18px;
+
+    padding: 22px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    color: white;
+    font-size: 15px;
+
+    transition: 0.25s;
+}
+
+.media-option:hover {
+    transform: translateY(-4px);
+    background: #1c3459;
+    border-color: #0066ff;
+}
+
+.media-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 28px;
+
+    border-radius: 18px;
+}
+
+.image-icon {
+    background: #0066ff33;
+}
+
+.video-icon {
+    background: #a855f733;
+}
+
+.camera-icon {
+    background: #22c55e33;
+}
+
+.document-icon {
+    background: #f59e0b33;
+}
+
+/* ==========================
+   Media Preview
+========================== */
+
+.media-preview {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.media-preview img,
+.media-preview video {
+    max-width: 100%;
+    max-height: 350px;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+}
+
+.media-file-name {
+    margin-top: 14px;
+
+    font-size: 15px;
+
+    overflow-wrap: anywhere;
+
+    color: white;
+}
+
+.media-file-size {
+    margin-top: 7px;
+
+    font-size: 13px;
+
+    color: #94a3b8;
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+.media-send {
+    background: linear-gradient(
+        135deg,
+        #0066ff,
+        #009dff
+    );
+
+    width: 100%;
+
+    color: white;
+
+    padding: 15px;
+    margin-top: 18px;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.media-send:hover {
+    box-shadow: 0 0 20px #0066ff55;
+}
+
+.media-send:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.media-cancel {
+    width: 100%;
+
+    padding: 14px;
+    margin-top: 12px;
+
+    border-radius: 13px;
+
+    background: #25344d;
+
+    color: white;
+
+    font-size: 15px;
+}
+
+.media-cancel:hover {
+    background: #3a4b68;
+}
+
+/* ==========================
+   Images Inside Chat
+========================== */
+
+.chat-media {
+    margin-top: 8px;
+    max-width: 100%;
+}
+
+.chat-image {
+    display: block;
+
+    width: 300px;
+    max-width: 100%;
+
+    max-height: 400px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    cursor: zoom-in;
+
+    transition: 0.25s;
+}
+
+.chat-image:hover {
+    filter: brightness(1.1);
+}
+
+.chat-video {
+    width: 330px;
+    max-width: 100%;
+
+    max-height: 420px;
+
+    background: black;
+
+    border-radius: 15px;
+
+    display: block;
+}
+
+/* ==========================
+   Documents
+========================== */
+
+.chat-document {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 15px;
+
+    background: #00000033;
+
+    border-radius: 14px;
+
+    color: white;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+}
+
+.chat-document:hover {
+    background: #00000055;
+}
+
+.document-symbol {
+    font-size: 35px;
+}
+
+.document-info {
+    min-width: 0;
+}
+
+.document-info p {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.document-info small {
+    color: #cbd5e1;
+}
+
+/* ==========================
+   Download Button
+========================== */
+
+.media-download {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: #ffffff;
+
+    background: #00000033;
+
+    padding: 8px 13px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+.media-download:hover {
+    background: #00000066;
+}
+
+/* ==========================
+   Full Screen Image
+========================== */
+
+.image-viewer {
+    background: transparent;
+
+    border: none;
+
+    margin: auto;
+
+    padding: 15px;
+
+    max-width: 98vw;
+    max-height: 98dvh;
+
+    text-align: center;
+}
+
+.image-viewer::backdrop {
+    background: #000000ed;
+}
+
+.image-viewer img {
+    max-width: 92vw;
+    max-height: 80dvh;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+}
+
+.image-close {
+    background: #ffffff22;
+
+    color: white;
+
+    border-radius: 12px;
+
+    padding: 12px 25px;
+
+    margin-top: 15px;
+
+    font-size: 16px;
+}
+
+/* ==========================
+   Upload Progress
+========================== */
+
+.media-progress {
+    width: 100%;
+    height: 8px;
+
+    margin-top: 15px;
+
+    accent-color: #0066ff;
+}
+
+.media-status {
+    text-align: center;
+    margin-top: 12px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ==========================
+   Animations
+========================== */
+
+@keyframes mediaOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width: 768px) {
+
+    .media-dialog {
+        padding: 18px;
+    }
+
+    .media-option {
+        padding: 18px 8px;
+    }
+
+    .chat-image,
+    .chat-video {
+        width: 240px;
+    }
+
+}

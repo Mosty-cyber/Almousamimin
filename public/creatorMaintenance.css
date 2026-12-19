@@ -1,0 +1,180 @@
+#maintenancePanel {
+    background: linear-gradient(
+        145deg,
+        #17243a,
+        #0a1220
+    );
+
+    border: 1px solid #806621;
+    border-radius: 22px;
+
+    padding: 25px;
+    margin: 25px 0;
+
+    direction: rtl;
+    color: white;
+
+    box-shadow: 0 10px 35px #00000035;
+}
+
+.maintenance-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.maintenance-title h2 {
+    font-size: 21px;
+    color: white;
+}
+
+.maintenance-title span {
+    color: #ffd700;
+    font-size: 13px;
+    font-weight: bold;
+
+    background: #ffd70010;
+    border: 1px solid #ffd70050;
+
+    padding: 9px 15px;
+    border-radius: 12px;
+}
+
+#maintenanceCurrentStatus {
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.maintenance-on {
+    background: #ff303015;
+    border: 1px solid #ff303060;
+    color: #ff6565;
+}
+
+.maintenance-off {
+    background: #00ff8810;
+    border: 1px solid #00ff8850;
+    color: #00ed9c;
+}
+
+#maintenancePanel label {
+    display: block;
+    color: #c5d8ef;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+#maintenanceText {
+    width: 100%;
+    min-height: 140px;
+
+    padding: 16px;
+
+    background: #080f1d;
+    border: 1px solid #304867;
+    border-radius: 15px;
+
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#maintenanceText:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 15px #ffd70015;
+}
+
+#maintenanceCounter {
+    direction: ltr;
+    text-align: left;
+    color: #8da3bf;
+    font-size: 13px;
+    margin: 10px 0 20px;
+}
+
+.maintenance-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#maintenancePanel button {
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#enableMaintenance {
+    background: linear-gradient(
+        135deg,
+        #d51e36,
+        #ff4659
+    );
+}
+
+#disableMaintenance {
+    background: linear-gradient(
+        135deg,
+        #008b61,
+        #00bd80
+    );
+}
+
+#saveMaintenanceMessage {
+    width: 100%;
+    margin-top: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #0054d9,
+        #009dff
+    );
+}
+
+#maintenancePanel button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+#maintenancePanel button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#maintenanceFeedback {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    #maintenancePanel {
+        padding: 17px;
+    }
+
+    .maintenance-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-title h2 {
+        font-size: 18px;
+    }
+}

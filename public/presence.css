@@ -1,0 +1,37 @@
+#chatStatus.presence-online {
+    color: #36e68b;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#chatStatus.presence-online::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #36e68b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #36e68b;
+    animation: onlinePulse 2s infinite;
+}
+
+#chatStatus.presence-offline {
+    color: #94a8c6;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+@keyframes onlinePulse {
+
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(0.8);
+    }
+}

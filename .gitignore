@@ -1,0 +1,68 @@
+# Node dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# User files
+uploads/
+public/uploads/
+
+# Backups
+backups/
+backup/
+*-backup-*
+*-backup.*
+*-before-*
+*.bak
+*.backup
+
+# Logs
+*.log
+logs/
+
+# Security keys
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+
+# Additional private backups
+backup-*/
+backup-*
+*backup*/
+*.backup.js
+
+# Private creator configuration
+/setupCreator.js
+
+# Production databases
+production.db
+*.db-wal
+*.db-shm
+
+# Private configuration
+.env.production
+.env.local
+*.secret
+*.p12
+*.pfx
+
+# Editor settings
+.vscode/
+.idea/
