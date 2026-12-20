@@ -149,6 +149,21 @@ module.exports = function (app, io, requireLogin) {
         res.json({success:true});
     });
 
+    // Match complete usernames (including Arabic), not fragments of email addresses.
+    function mentionNames(text) {
+        const names = new Set();
+        for (const match of (text || "").matchAll(/(?:^|[^\p{L}\p{M}\p{N}_@])@([\p{L}\p{N}_]{3,30})(?![\p{L}\p{M}\p{N}_@])/gu)) {
+            names.add(match[1].toLowerCase());
+        }
+        return names;
+    }
+
+    const memberNames = db.prepare(`
+        SELECT u.username FROM group_members gm JOIN users u ON u.id=gm.user_id
+        WHERE gm.group_id=? AND NOT EXISTS (
+            SELECT 1 FROM group_bans b WHERE b.group_id=gm.group_id AND b.user_id=u.id
+        )
+    `);
     app.get("/group-views/:groupId/:id", requireLogin, (req,res) => {
         const group = Number(req.params.groupId), id = Number(req.params.id);
         const sender = req.currentUser.id;
@@ -245,6 +260,10 @@ module.exports = function (app, io, requireLogin) {
 
                 `).all(groupId);
 
+                const handles = new Set();
+                if (messages.some(m => !m.is_deleted && m.message?.includes("@"))) {
+                    for (const row of memberNames.all(groupId)) handles.add(row.username.toLowerCase());
+                }
                 const result = messages.reverse().map(
                     message => {
 
@@ -270,6 +289,8 @@ module.exports = function (app, io, requireLogin) {
                             username: message.username,
 
                             message: message.message,
+                            mentions: message.is_deleted ? [] :
+                                [...mentionNames(message.message)].filter(name => handles.has(name)),
 
                             created_at: message.created_at,
 
@@ -406,19 +427,25 @@ module.exports = function (app, io, requireLogin) {
                 // Save Message
                 // ==============================
 
+                const replyTo = req.body.replyTo ?? null;
+                if (replyTo !== null && (!valid(replyTo) || !db.prepare(
+                    "SELECT 1 FROM group_messages WHERE id=? AND group_id=? AND COALESCE(is_deleted,0)=0"
+                ).get(replyTo,groupId))) {
+                    return res.status(404).json({message:"الرسالة الأصلية غير متاحة"});
+                }
                 const result = db.prepare(`
 
                     INSERT INTO group_messages
 
-                    (group_id, sender_id, message)
+                    (group_id, sender_id, message, reply_to)
 
-                    VALUES (?, ?, ?)
+                    VALUES (?, ?, ?, ?)
 
                 `).run(
 
                     groupId,
                     userId,
-                    message
+                    message, replyTo
 
                 );
 
@@ -426,30 +453,32 @@ module.exports = function (app, io, requireLogin) {
                 // Get Group Members
                 // ==============================
 
+                // Resolve recipients from current membership, never from client-supplied IDs.
+                const tags = mentionNames(message);
                 const members = db.prepare(`
+                    SELECT gm.user_id,u.username,g.name AS group_name,
+                      EXISTS(SELECT 1 FROM notification_mutes n
+                        WHERE n.target_type='group' AND n.target_id=gm.group_id
+                        AND n.user_id=gm.user_id AND (n.muted_until IS NULL OR n.muted_until>?)) AS quiet
+                    FROM group_members gm
+                    JOIN users u ON u.id=gm.user_id
+                    JOIN groups g ON g.id=gm.group_id
+                    WHERE gm.group_id=? AND NOT EXISTS (
+                        SELECT 1 FROM group_bans b WHERE b.group_id=gm.group_id AND b.user_id=gm.user_id
+                    )
+                `).all(Date.now(),groupId);
 
-                    SELECT user_id
-
-                    FROM group_members
-
-                    WHERE group_id = ?
-
-                `).all(groupId);
-
-                // ==============================
-                // Real-Time Updates
-                // ==============================
-
-                members.forEach(member => {
-
-                    io.to("user-" + member.user_id)
-                        .emit("group-message-updated", {
-
-                            groupId: groupId
-
+                for (const member of members) {
+                    const room = io.to("user-" + member.user_id);
+                    room.emit("group-message-updated", {groupId});
+                    if (!member.quiet && member.user_id !== userId &&
+                        tags.has(member.username.toLowerCase())) {
+                        room.emit("group-mentioned", {
+                            groupId, groupName:member.group_name,
+                            sender:req.currentUser.fullname, messageId:result.lastInsertRowid
                         });
-
-                });
+                    }
+                }
 
                 res.status(201).json({
 

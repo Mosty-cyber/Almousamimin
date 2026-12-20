@@ -1,0 +1,41 @@
+/* Compact bubbles, preserving all existing controls */
+.app.soft-chat .messages {gap:4px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='none' stroke='%237a9bb7' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M15 20h25v18H27l-8 7v-7h-4zM95 95l22-10-9 24-4-10zM65 55l4-9 4 9 9 4-9 4-4 9-4-9-9-4zM22 110q-12-12 0-12 8-10 16 0 12 0 0 12l-8 8z'/%3E%3Ccircle cx='120' cy='25' r='9'/%3E%3C/g%3E%3C/svg%3E");}
+.app.soft-chat .messages > :is(.sent,.received):not(.sticker-message) {min-height:0;height:auto;flex:0 0 auto;padding:6px 10px;line-height:1.45;outline:none;}
+.app.soft-chat .messages > :is(.sent,.received):not(.sticker-message) > p {display:inline; margin:0;overflow-wrap:anywhere;unicode-bidi:isolate;}
+.app.soft-chat .messages > :is(.sent,.received) > .message-time {display:inline-flex;float:none;vertical-align:baseline;white-space:nowrap;margin:0 7px 0 0;font-size:10px;gap:3px;}
+.app.soft-chat .messages .message-reactions:empty {display:none;}
+.app.soft-chat .messages > :is(.sent,.received) > :is(.message-options-btn,.add-reaction-btn) {position:absolute;top:50%;transform:translateY(-50%);margin:0;min-height:24px;padding:2px 5px;z-index:2;background:#26394b;}
+.app.soft-chat .messages > .sent > .message-options-btn {right:100%;}
+.app.soft-chat .messages > .sent > .add-reaction-btn {right:calc(100% + 25px);}
+.app.soft-chat .messages > .received > .message-options-btn {left:100%;}
+.app.soft-chat .messages > .received > .add-reaction-btn {left:calc(100% + 25px);}
+@media(hover:hover) and (pointer:fine){.app.soft-chat .messages > :is(.sent,.received):not(:hover):not(:focus-within) > :is(.message-options-btn,.add-reaction-btn){opacity:0;pointer-events:none;}.app.soft-chat .messages > :is(.sent,.received):is(:hover,:focus-within) > :is(.message-options-btn,.add-reaction-btn){opacity:1;pointer-events:auto;}}
+@media(hover:none),(pointer:coarse){.app.soft-chat .messages > :is(.sent,.received) > :is(.message-options-btn,.add-reaction-btn){position:static;transform:none;display:inline-flex;opacity:1;vertical-align:middle;margin-inline-start:4px;font-size:11px;min-height:24px;}}
+.app .chat-item,.app .group-item {min-height:60px;padding-block:8px;}
+
+/* Compact message fix */
+
+.app .messages > :is(.sent,.received):not(.sticker-message) {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px 10px !important;
+    line-height: 1.4 !important;
+    outline: none !important;
+}
+
+.app .messages > :is(.sent,.received) > p {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.app .messages .message-time {
+    display: inline-flex !important;
+    float: none !important;
+    font-size: 10px !important;
+    margin: 0 5px !important;
+}
+
+.app .messages {
+    gap: 4px !important;
+}

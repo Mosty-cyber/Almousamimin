@@ -254,3 +254,9 @@
     }
 
 }
+.messages .quoted-message {max-width:100%;overflow:hidden;overflow-wrap:anywhere}
+.messages .quoted-message p {white-space:normal;line-height:1.4}
+.messages .quoted-message:disabled {opacity:.8;cursor:default}
+.messages .reply-target {outline:2px solid #65deff!important;outline-offset:2px}
+.reply-preview strong {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.reply-preview .reply-cancel {min-width:42px;min-height:42px}

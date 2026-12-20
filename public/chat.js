@@ -324,6 +324,7 @@ function updateChatHeader(user) {
 // ==============================
 
 function openChat(user) {
+    window.chatReplies.clear("private");
 
     selectedUser = user;
 
@@ -348,7 +349,7 @@ function openChat(user) {
 
     loadConversations().catch(console.error);
 
-    messageInput.focus();
+    messageInput.focus({preventScroll: true});
 
 }
 
@@ -364,9 +365,9 @@ async function loadMessages() {
 
     const userId = selectedUser.id;
 
-    const messages = await request(
-        "/messages/" + userId
-    );
+    const [messages,quotes] = await Promise.all([
+        request("/messages/" + userId), window.chatReplies.load("private",userId)
+    ]);
 
  const mediaFiles = await window.loadChatAttachments('private', userId);
 
@@ -458,6 +459,7 @@ async function loadMessages() {
 
         bubble.appendChild(time);
 
+        window.chatReplies.render(bubble,message,quotes.get(message.id),"private",userId);
         window.bindMessageActions(
             bubble,
             message,
@@ -472,6 +474,7 @@ async function loadMessages() {
             userId
         );
 
+        window.telegramDecorate?.(messagesBox,bubble,message,false);
         messagesBox.appendChild(bubble);
 
     });
@@ -493,12 +496,13 @@ messageForm.addEventListener("submit", async (event) => {
     if (!message || !selectedUser) return;
 
     const receiverId = selectedUser.id;
+    const reply = window.chatReplies.get("private",receiverId);
 
     messageInput.value = "";
 
     try {
 
-        await request("/send-message", {
+        await request(reply ? "/reply-message" : "/send-message", {
 
             method: "POST",
 
@@ -506,10 +510,9 @@ messageForm.addEventListener("submit", async (event) => {
                 "Content-Type": "application/json"
             },
 
-            body: JSON.stringify({
-                receiverId,
-                message
-            })
+            body: JSON.stringify(reply ? {
+                type:"private",conversationId:receiverId,originalId:reply.originalId,text:message
+            } : {receiverId,message})
 
         });
 
@@ -528,11 +531,13 @@ messageForm.addEventListener("submit", async (event) => {
 
     }
 
+    window.chatReplies.sent("private",reply);
+    if (selectedUser?.id !== receiverId) return;
     loadMessages().catch(console.error);
 
     loadConversations().catch(console.error);
 
-    messageInput.focus();
+    messageInput.focus({preventScroll: true});
 
 });
 

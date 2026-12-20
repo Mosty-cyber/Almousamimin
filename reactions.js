@@ -57,6 +57,29 @@ module.exports = function (app, io, requireLogin) {
     // Add or Remove Reaction
     // ==============================
 
+    // Only members of the message's group can inspect its reactions.
+    app.get("/group-reactors/:groupId/:messageId", requireLogin, (req,res) => {
+        res.set("Cache-Control","no-store");
+        const groupId=Number(req.params.groupId);
+        const messageId=Number(req.params.messageId);
+        if (![groupId,messageId].every(n=>Number.isSafeInteger(n) && n>0)) {
+            return res.status(400).json({message:"بيانات الرسالة غير صحيحة"});
+        }
+        if (!getMember(groupId,req.currentUser.id)) {
+            return res.status(403).json({message:"هذه القائمة لأعضاء المجموعة فقط"});
+        }
+        const message=db.prepare(`SELECT 1 FROM group_messages
+            WHERE id=? AND group_id=? AND COALESCE(is_deleted,0)=0`).get(messageId,groupId);
+        if (!message) return res.status(404).json({message:"الرسالة غير متاحة"});
+        const people=db.prepare(`
+            SELECT u.fullname,u.username,r.emoji
+            FROM reactions r JOIN users u ON u.id=r.user_id
+            WHERE r.group_message_id=? AND r.private_message_id IS NULL
+            ORDER BY r.created_at DESC,r.id DESC
+        `).all(messageId);
+        res.json(people);
+    });
+
     app.post(
         "/react-message",
         requireLogin,
@@ -148,7 +171,7 @@ module.exports = function (app, io, requireLogin) {
 
                         FROM group_messages
 
-                        WHERE id = ?
+                        WHERE id = ? AND COALESCE(is_deleted,0)=0
 
                     `).get(messageId);
 

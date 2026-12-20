@@ -130,11 +130,15 @@
     // Open Group
     // ==============================
 
+    const mentions = window.setupMentions(groupMessageInput, groupMessageForm);
+
     window.openGroupChat = async function (
         group,
         openInfo
     ) {
 
+        window.chatReplies.clear("group");
+        mentions.reset();
         activeGroup = group;
 
         infoFunction = openInfo;
@@ -152,9 +156,7 @@
         document.getElementById("groupChatName")
             .textContent = group.name;
 
-        document.getElementById("groupChatAvatar")
-            .textContent =
-                Array.from(group.name)[0].toUpperCase();
+        window.renderGroupAvatar(document.getElementById("groupChatAvatar"), group);
 
         document.getElementById("groupChatMembers")
             .textContent =
@@ -168,7 +170,7 @@
 
             await loadGroupMessages(true);
 
-            groupMessageInput.focus();
+            groupMessageInput.focus({preventScroll: true});
 
         } catch (error) {
 
@@ -190,9 +192,9 @@
 
         const version = ++requestNumber;
 
-        const messages = await request(
-            "/group-messages/" + groupId
-        );
+        const [messages,quotes] = await Promise.all([
+            request("/group-messages/" + groupId), window.chatReplies.load("group",groupId)
+        ]);
 
  const mediaFiles = await window.loadChatAttachments('group', groupId);
 
@@ -272,6 +274,7 @@
             text.textContent = message.message;
 
             text.dir = "auto";
+            mentions.highlight(text,message);
 
             // Message Time
 
@@ -304,6 +307,7 @@
 
             bubble.appendChild(time);
 
+        window.chatReplies.render(bubble,message,quotes.get(message.id),"group",groupId);
         window.bindMessageActions(
             bubble,
             message,
@@ -318,7 +322,8 @@
             groupId
         );
 
-            groupMessagesBox.appendChild(bubble);
+            window.telegramDecorate?.(groupMessagesBox,bubble,message,true);
+        groupMessagesBox.appendChild(bubble);
 
         });
 
@@ -352,6 +357,8 @@
 
             const groupId = activeGroup.id;
 
+            const reply = window.chatReplies.get("group",groupId);
+            mentions.close();
             groupMessageInput.value = "";
 
             try {
@@ -370,6 +377,7 @@
 
                         groupId: groupId,
 
+                        replyTo: reply?.originalId,
                         message: message
 
                     })
@@ -391,12 +399,13 @@
 
             }
 
+            window.chatReplies.sent("group",reply);
             if (activeGroup?.id === groupId) {
 
                 loadGroupMessages(true)
                     .catch(console.error);
 
-                groupMessageInput.focus();
+                groupMessageInput.focus({preventScroll: true});
 
             }
 
@@ -436,6 +445,8 @@
             );
 
             if (activeGroup?.id !== groupId) return;
+            activeGroup.image = data.group.image;
+            window.renderGroupAvatar(document.getElementById("groupChatAvatar"), data.group);
 
             document.getElementById("groupChatMembers")
                 .textContent =
@@ -498,6 +509,8 @@
 
         if (!activeGroup) return;
 
+        window.chatReplies.clear("group");
+        mentions.reset();
         activeGroup = null;
 
         infoFunction = null;

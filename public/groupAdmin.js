@@ -172,7 +172,7 @@
 
     window.manageGroupMember = async function (
         groupId,
-        userId
+        userId, node
     ) {
 
         try {
@@ -181,7 +181,7 @@
                 "/group-admin/" + groupId + "/" + userId
             );
 
-            if (!data.canManage) {
+            if (!data.canManage && !data.canModerate && !data.canModerateAll) {
 
                 alert("ليس لديك صلاحية التحكم بهذا العضو");
 
@@ -201,7 +201,12 @@
 
             // Roles
 
-            if (data.canChangeRole) {
+            if (window.canOpenManagement()) {
+                button("👑 تغيير الرتبة العامة أو رتبة المجموعة", () => {
+                    adminDialog.close();
+                    window.openMemberRoles(groupId,userId,node);
+                }, "gold");
+            } else if (data.canChangeRole) {
 
                 button("👑 تغيير الرتبة", () => {
 
@@ -215,73 +220,62 @@
 
             }
 
-            // Mute Options
-
-            const durations = [
-
-                { time: 5, name: "🔇 كتم 5 دقائق" },
-
-                { time: 60, name: "🔇 كتم لمدة ساعة" },
-
-                { time: 1440, name: "🔇 كتم لمدة 24 ساعة" },
-
-                { time: 0, name: "🔇 كتم دائم" }
-
-            ];
-
-            durations.forEach(duration => {
-
-                button(duration.name, () => {
-
-                    executeAction(
-
-                        groupId,
-                        userId,
-                        "mute",
-
-                        {
-                            minutes: duration.time
-                        }
-
-                    );
-
-                });
-
-            });
-
-            if (target.muted) {
-
-                button("🔊 فك الكتم", () => {
-
-                    executeAction(
-                        groupId,
-                        userId,
-                        "unmute"
-                    );
-
-                }, "success");
-
-            }
-
-            // Kick
-
-            button("🚪 طرد من المجموعة", () => {
-
-                if (confirm("هل تريد طرد هذا العضو؟")) {
-
-                    executeAction(
-                        groupId,
-                        userId,
-                        "kick"
-                    );
-
+            if(data.canModerate || data.canModerateAll) {
+                const scope=document.createElement("select");
+                scope.setAttribute("aria-label","نطاق إجراء الإشراف");
+                if(data.canModerate) scope.add(new Option("هذه المجموعة فقط","one"));
+                if(!data.canModerate) scope.add(new Option("هذه المجموعة محمية، اختر النطاق",""));
+                if(data.canModerateAll) scope.add(new Option("كل مجموعات العضو المسموح بها","all"));
+                const section=document.createElement("div");
+                section.className="moderation-controls";
+                section.innerHTML='<strong>نطاق التنبيه والكتم والطرد</strong>';
+                section.append(scope);
+                const note=document.createElement("p");
+                note.textContent="يُستثنى ما يملكه العضو من مجموعات وأي رتبة مساوية أو أعلى.";
+                section.append(note);
+                adminDialog.append(section);
+                const reason=document.createElement("textarea");
+                reason.placeholder="سبب الإجراء (مطلوب للتنبيه)";
+                reason.maxLength=300;
+                reason.rows=2;
+                section.append(reason);
+                async function run(action,title,minutes) {
+                    if(!scope.value) return alert("اختر نطاق الإجراء أولاً");
+                    const payload={groupId,userId,scope:scope.value,action,minutes,reason:reason.value.trim()};
+                    if(action==="warn" && !payload.reason) {
+                        reason.focus();return alert("اكتب نص التنبيه أولاً");
+                    }
+                    const controls=adminDialog.querySelectorAll("button,select,textarea");
+                    controls.forEach(el=>el.disabled=true);
+                    const post=extra=>request("/moderation/action",{method:"POST",
+                        headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,...extra})});
+                    try {
+                        const preview=await post({preview:true});
+                        if(!adminDialog.open || !scope.isConnected) return;
+                        const where=payload.scope==="all"?"كل المجموعات المسموح بها، حتى التي لا تنتمي إليها":"هذه المجموعة فقط";
+                        if(!confirm([title+" — @"+preview.username,where,"عدد المجموعات: "+preview.count,
+                            payload.reason,action==="kick"?"الطرد يزيل العضوية والرتبة المحلية ولا يمنع العودة.":"",
+                            "هل تؤكد التنفيذ؟"].filter(Boolean).join("\n"))) return;
+                        const result=await post({token:preview.token});
+                        adminDialog.close();
+                        alert(result.message);
+                        if(document.querySelector(".group-dialog[open]")) await window.refreshGroupInfo?.(groupId);
+                    } catch(error) {alert(error.message);}
+                    finally { controls.forEach(el=>el.disabled=false); }
                 }
-
-            }, "danger");
-
+                button("⚠️ إرسال تنبيه",()=>run("warn","تنبيه"),"gold");
+                const duration=document.createElement("select");
+                duration.setAttribute("aria-label","مدة الكتم");
+                for(const [time,text] of [[5,"5 دقائق"],[60,"ساعة"],[1440,"24 ساعة"],[0,"حتى فك الكتم"]])
+                    duration.add(new Option(text,String(time)));
+                adminDialog.append(duration);
+                button("🔇 كتم",()=>run("mute","كتم لمدة "+duration.selectedOptions[0].text,Number(duration.value)));
+                button("🔊 فك الكتم",()=>run("unmute","فك الكتم"),"success");
+                button("🚪 طرد",()=>run("kick","طرد"),"danger");
+            }
             // Ban
 
-            button("🚫 حظر من المجموعة", () => {
+            if(data.canManage) button("🚫 حظر من هذه المجموعة فقط", () => {
 
                 const reason = prompt(
                     "أدخل سبب الحظر"
@@ -388,7 +382,7 @@
                 "/group-admin/" + groupId + "/" + userId
             );
 
-            if (!data.canManage) return;
+            if (!data.canManage && !data.canModerate && !data.canModerateAll) return;
 
             const manage = document.createElement("button");
 
@@ -400,7 +394,7 @@
 
             manage.onclick = () => {
 
-                window.manageGroupMember(groupId, userId);
+                window.manageGroupMember(groupId, userId,row);
 
             };
 
@@ -414,6 +408,44 @@
 
     };
 
-    console.log("Group Administration Interface Ready");
+    let fetching=false,again=false;
+    async function inbox() {
+        if(!currentUser?.id || document.hidden) return;
+        if(fetching) {again=true;return;}
+        fetching=true;
+        try {
+            const rows=await request("/moderation/inbox",{cache:"no-store"});
+            if(!rows.length || document.hidden) return;
+            const row=rows[0];
+            const notice=document.createElement("dialog");
+            notice.className="admin-dialog";
+            notice.dir="rtl";
+            notice.innerHTML='<h2>إشعار من الإدارة</h2><p></p><small></small><button type="button" class="admin-action success">قرأت الإشعار</button>';
+            notice.querySelector("p").textContent=row.content;
+            notice.querySelector("small").textContent=new Date(row.created_at).toLocaleString("ar");
+            document.body.append(notice);
+            const ok=notice.querySelector("button");
+            await new Promise(resolve=>{
+                notice.onclose=()=>{notice.remove();resolve();};
+                ok.onclick=async()=>{
+                    ok.disabled=true;
+                    try{
+                        await request("/moderation/ack",{method:"POST",headers:{"Content-Type":"application/json"},
+                            body:JSON.stringify({id:row.id})});
+                        if(rows.length>1) again=true;
+                        notice.close();
+                    }catch(e){ok.disabled=false;alert(e.message);}
+                };
+                notice.showModal();
+            });
+        } catch(e){ console.warn("Moderation inbox",e.message); }
+        finally {fetching=false;if(again){again=false;setTimeout(inbox,200);}}
+    }
+    socket.on("moderation-notice",()=>setTimeout(inbox,300));
+    socket.on("connect",inbox);
+    window.addEventListener("account-loaded",inbox);
+    document.addEventListener("visibilitychange",inbox);
+    inbox();
+
 
 })();

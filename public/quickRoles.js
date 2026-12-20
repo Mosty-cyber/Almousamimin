@@ -20,15 +20,16 @@
     document.getElementById("closeMenu").before(theme);
 
     window.bindQuickRole = (node, groupId, id) => {
-        if (!window.canOpenManagement() || id === currentUser.id || id === 1) return;
+        if (!currentUser || !["creator","owner","superadmin","admin","moderator"].includes(currentUser.role)
+            || id === currentUser.id || id === 1) return;
         node.classList.add("role-link");
         node.tabIndex = 0;
         node.setAttribute("role", "button");
         node.setAttribute("aria-haspopup", "dialog");
-        node.title = "تغيير الرتبة";
+        node.title = "إدارة العضو";
         node.onclick = e => {
             e.stopPropagation();
-            if (window.canOpenManagement()) openRoles(groupId, id, node);
+            window.manageGroupMember(groupId,id,node);
         };
         node.onkeydown = e => {
             if (["Enter", " "].includes(e.key)) {
@@ -38,7 +39,7 @@
         };
     };
 
-    async function openRoles(groupId, id, node) {
+    window.openMemberRoles = async function(groupId, id, node) {
         const dialog = document.createElement("dialog");
         dialog.className = "quick-roles";
         dialog.dir = "rtl";
@@ -110,7 +111,7 @@
                         body:JSON.stringify(s.body(rank.value))});
                     status.textContent = "تم حفظ الرتبة ✓";
                     save.hidden = true;
-                    if (node.closest("dialog[open]")) window.refreshGroupInfo(groupId);
+                    if (node?.closest("dialog[open]")) window.refreshGroupInfo(groupId);
                 } catch (error) {
                     status.textContent = error.message;
                     scope.disabled = rank.disabled = save.disabled = false;

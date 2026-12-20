@@ -429,6 +429,7 @@ module.exports = function (app, io, requireLogin) {
                 group: group,
 
                 myRole: membership.role,
+                canChangeImage: require("./groupAvatars").allowed(req.currentUser, membership),
 
                 membersCount: members.length,
 

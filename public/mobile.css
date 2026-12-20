@@ -553,3 +553,18 @@ and (orientation: landscape) {
         max-height: 90dvh;
     }
 }
+@media (max-width: 768px) {
+    html.chat-viewport, html.chat-viewport body {
+        overflow: hidden;
+        overscroll-behavior-y: none;
+        height: 100%;
+    }
+    html.chat-viewport .app {
+        position: fixed;
+        inset: var(--mobile-top, 0px) 0 auto;
+        height: var(--mobile-height, 100dvh);
+    }
+    html.keyboard-open .app .message-box { padding-bottom: 7px; }
+    html.chat-viewport .app .message-box input { font-size: 16px; }
+    html.chat-viewport .chat-window > .messages { flex: 1 1 0; min-height: 0; }
+}

@@ -301,6 +301,15 @@ function publicUser(user) {
 // Register
 // ==============================
 
+// Optional device push. Chat continues to work if the host disables push.
+try {
+    require("./push")(app,io,db,requireLogin,globalBan,
+        designersRateLimit({windowMs:60000,limit:30,standardHeaders:true,legacyHeaders:false}));
+    console.log("WEB PUSH READY");
+} catch (error) {
+    console.error("Push startup failed:",error.code || error.message);
+}
+
 app.post("/register", designersRegisterLimiter, async (req, res) => {
 
     try {
@@ -1015,6 +1024,7 @@ io.on("connection", (socket) => {
 // ==============================
 
 require("./groups")(app, io, requireLogin);
+require("./groupAvatars")(app, io, requireLogin);
 
 require("./groupMessages")(app, io, requireLogin);
 

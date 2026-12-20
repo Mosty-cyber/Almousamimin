@@ -1,0 +1,24 @@
+#groupMessageForm {position:relative;overflow:visible}
+#mention-list:not([hidden]) {
+    position:absolute;bottom:100%;inset-inline:8px;z-index:40;
+    max-height:min(235px,28dvh);overflow:auto;overscroll-behavior:contain;
+    background:#102238;border:1px solid #355776;border-radius:16px;
+    box-shadow:0 8px 25px #0006;padding:5px;
+}
+#groupMessageForm #mention-list button {
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:transparent;width:100%;height:auto;min-height:46px;
+    color:#f3f8ff;text-align:start;padding:10px;border-radius:10px;font-size:15px;
+}
+#mention-list bdi {overflow-wrap:anywhere;min-width:0}
+#mention-list bdi:last-child {color:#83d8ff;font-size:13px}
+#groupMessageForm #mention-list button:is(:hover,[aria-selected=true]) {background:#215580}
+.mention {font-weight:700;color:#98e5ff}
+.mention.mine {color:#ffdf90;background:#553b19;padding-inline:4px;border-radius:5px}
+.mention-notice {
+    position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;
+    transform:translateX(-50%);z-index:10000;pointer-events:none;
+    width:max-content;max-width:90vw;overflow-wrap:anywhere;color:#fff;
+    background:#153354;border:1px solid #67b9fd;border-radius:16px;
+    padding:12px 18px;box-shadow:0 5px 24px #0005;
+}

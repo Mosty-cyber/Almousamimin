@@ -265,7 +265,7 @@
         type,
         messageId,
         conversationId,
-        mine
+        mine, original
     ) {
 
         try {
@@ -285,6 +285,17 @@
 
             `;
 
+            addButton("↩️ رد", () => {
+                dialog.close();
+                window.chatReplies.begin(type,conversationId,original);
+            });
+
+            if (type === "group") {
+                addButton("😊 من تفاعل مع الرسالة؟", () => {
+                    dialog.close();
+                    window.showGroupReactors(conversationId,messageId);
+                });
+            }
             if (type === "group" && mine) {
                 addButton("👁 من شاهد الرسالة؟", () => showViewers(conversationId, messageId));
             }
@@ -464,7 +475,7 @@
 
                 message.id,
 
-                conversationId, mine
+                conversationId, mine, message
 
             );
 

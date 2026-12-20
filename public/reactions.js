@@ -416,6 +416,7 @@
         conversationId
     ) {
 
+        if (type==="group" && bubble.classList.contains("deleted-message")) return;
         bubble.dataset.messageId = messageId;
 
         bubble.dataset.chatType = type;
@@ -722,6 +723,18 @@
                 container.appendChild(badge);
 
             });
+            if (type==="group" && items.length) {
+                const who=document.createElement("button");
+                who.type="button";
+                who.className="reactor-link";
+                who.textContent="من تفاعل؟";
+                who.onclick=event=>{
+                    event.stopPropagation();
+                    window.showGroupReactors(id,messageId);
+                };
+                container.append(who);
+            }
+
 
         });
 
@@ -731,7 +744,81 @@
     // Real-Time Updates
     // ==============================
 
+    let openList = null;
+    window.showGroupReactors = function(groupId,messageId) {
+        if (window.getActiveGroupId?.() !== groupId) return;
+        openList?.dialog.close();
+        const dialog = document.createElement("dialog");
+        dialog.className = "reactor-list";
+        dialog.dir = "rtl";
+        dialog.setAttribute("aria-label","من تفاعل مع الرسالة؟");
+        dialog.innerHTML = `
+            <header><h3>من تفاعل مع الرسالة؟</h3>
+            <button type="button" aria-label="إغلاق">×</button></header>
+            <nav aria-label="تصفية حسب التفاعل"></nav>
+            <section aria-live="polite">جارٍ التحميل…</section>`;
+        const filters=dialog.querySelector("nav"), body=dialog.querySelector("section");
+        let selected="",version=0,people=[];
+        function render() {
+            const counts=new Map();
+            for (const person of people) counts.set(person.emoji,(counts.get(person.emoji)||0)+1);
+            if (!counts.has(selected)) selected="";
+            filters.replaceChildren();
+            for (const [key,n] of [["",people.length],...counts]) {
+                const button=document.createElement("button");
+                button.type="button";
+                button.textContent=(key||"الكل")+" "+n;
+                button.setAttribute("aria-pressed",String(selected===key));
+                button.onclick=()=>{selected=key;body.scrollTop=0;render();};
+                filters.append(button);
+            }
+            const rows=document.createDocumentFragment();
+            for (const p of people) {
+                if (selected && p.emoji!==selected) continue;
+                const row=document.createElement("div");
+                const name=document.createElement("bdi"),handle=document.createElement("bdi"),emoji=document.createElement("span");
+                name.textContent=p.fullname;
+                handle.dir="ltr";
+                handle.textContent="@"+p.username;
+                emoji.textContent=p.emoji;
+                row.append(name,handle,emoji);
+                rows.append(row);
+            }
+            if (!people.length) rows.append("لا توجد تفاعلات على هذه الرسالة بعد.");
+            body.replaceChildren(rows);
+        }
+        async function refresh() {
+            const seq=++version;
+            if (window.getActiveGroupId?.()!==groupId) return dialog.close();
+            try {
+                const data=await request("/group-reactors/"+groupId+"/"+messageId,{cache:"no-store"});
+                if(seq!==version || !dialog.open) return;
+                people=data;
+                render();
+            } catch(error) {
+                if(seq!==version || !dialog.open) return;
+                filters.replaceChildren();
+                body.textContent=error.message;
+            }
+        }
+        dialog.querySelector("header button").onclick=()=>dialog.close();
+        dialog.onclose=()=>{
+            if(openList?.dialog===dialog) openList=null;
+            dialog.remove();
+        };
+        openList={dialog,groupId,messageId,refresh};
+        document.body.append(dialog);
+        dialog.showModal();
+        refresh();
+    };
+    socket.on("group-message-updated",data=>{
+        if(openList?.groupId===data.groupId) openList?.refresh();
+    });
+    socket.on("connect",()=>openList?.refresh());
+
     socket.on("reactions-updated", data => {
+        if (data.type==="group" && openList && openList.groupId===data.groupId &&
+            openList.messageId===data.messageId) openList.refresh();
 
         if (
             data.type === "private" &&

@@ -261,8 +261,7 @@ item.dataset.unreadGroup = group.id;
 
             avatar.className = "group-avatar";
 
-            avatar.textContent =
-                Array.from(group.name)[0].toUpperCase();
+            window.renderGroupAvatar(avatar, group);
 
             const info = document.createElement("div");
 
@@ -724,8 +723,7 @@ item.dataset.unreadGroup = group.id;
 
             avatar.className = "group-preview";
 
-            avatar.textContent =
-                Array.from(group.name)[0].toUpperCase();
+            window.renderGroupAvatar(avatar, group);
 
             const title = document.createElement("h2");
 
@@ -740,6 +738,26 @@ item.dataset.unreadGroup = group.id;
                 group.description || "لا يوجد وصف";
 
             dialog.appendChild(avatar);
+            if (group.image) avatar.addEventListener("click", () => window.open(window.groupAvatarUrl(group), "_blank", "noopener"));
+            if (data.canChangeImage) {
+                const input = document.createElement("input");
+                input.type = "file"; input.accept = "image/jpeg,image/png,image/webp"; input.hidden = true;
+                const change = makeButton("📷 تغيير صورة المجموعة", "group-secondary", () => input.click());
+                const remove = makeButton("حذف صورة المجموعة", "group-secondary", async () => {
+                    if (!confirm("حذف صورة المجموعة؟")) return;
+                    change.disabled = remove.disabled = true;
+                    try { await request("/group-avatar/" + groupId, {method:"DELETE"}); await openGroupInfo(groupId); }
+                    catch(e) { alert(e.message); } finally { change.disabled = remove.disabled = false; }
+                });
+                input.addEventListener("change", async () => {
+                    if (!input.files[0]) return;
+                    const body = new FormData(); body.append("avatar", input.files[0]);
+                    change.disabled = remove.disabled = true;
+                    try { await request("/group-avatar/" + groupId, {method:"POST",body}); await openGroupInfo(groupId); }
+                    catch(e) { alert(e.message); } finally { change.disabled = remove.disabled = false; input.value = ""; }
+                });
+                dialog.append(input, change); if (group.image) dialog.append(remove);
+            }
 
             dialog.appendChild(title);
 

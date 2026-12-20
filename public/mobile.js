@@ -1,142 +1,51 @@
-(function () {
-
+(() => {
     "use strict";
-
+    const app = document.querySelector(".app");
+    if (!app) return;
     const root = document.documentElement;
+    const mobile = matchMedia("(max-width: 768px)");
+    const view = window.visualViewport;
+    let frame, settle, finalCheck;
+    const distance = box => box.scrollHeight - box.clientHeight - box.scrollTop;
 
-    const mobileQuery = window.matchMedia(
-        "(max-width: 768px)"
-    );
-
-    let animationFrame = null;
-
-    function updateMobileHeight() {
-
-        if (!mobileQuery.matches) {
-
-            root.style.removeProperty(
-                "--mobile-height"
-            );
-
+    function layout() {
+        frame = null;
+        if (!mobile.matches) {
+            root.classList.remove("chat-viewport", "keyboard-open");
+            root.style.removeProperty("--mobile-height");
+            root.style.removeProperty("--mobile-top");
             return;
         }
-
-        const viewport = window.visualViewport;
-
-        if (
-            viewport &&
-            Math.abs(viewport.scale - 1) > 0.01
-        ) {
-            return;
-        }
-
-        const height = viewport
-            ? viewport.height
-            : window.innerHeight;
-
-        const messages =
-            document.getElementById("messages");
-
-        let nearBottom = false;
-
-        if (messages && messages.clientHeight > 0) {
-
-            const distance =
-                messages.scrollHeight -
-                messages.scrollTop -
-                messages.clientHeight;
-
-            nearBottom = distance < 90;
-        }
-
-        root.style.setProperty(
-            "--mobile-height",
-            Math.round(height) + "px"
-        );
-
-        if (messages && nearBottom) {
-
-            requestAnimationFrame(() => {
-
-                messages.scrollTop =
-                    messages.scrollHeight;
-            });
-        }
+        if (view && Math.abs(view.scale - 1) > 0.01) return;
+        const height = view?.height || innerHeight;
+        if (height < 1) return;
+        // iOS can pan the visual viewport independently of resizing it.
+        const top = Math.max(0, view?.offsetTop || 0);
+        const list = app.querySelector(".chat-window:not(.hidden) .messages");
+        const follow = list && list.clientHeight && distance(list) < 90;
+        root.classList.add("chat-viewport");
+        root.classList.toggle("keyboard-open", innerHeight - height > 90);
+        root.style.setProperty("--mobile-top", top + "px");
+        root.style.setProperty("--mobile-height", height + "px");
+        if (follow) list.scrollTop = list.scrollHeight;
     }
-
-    function scheduleUpdate() {
-
-        if (animationFrame !== null) {
-            cancelAnimationFrame(animationFrame);
-        }
-
-        animationFrame = requestAnimationFrame(() => {
-
-            animationFrame = null;
-
-            updateMobileHeight();
-        });
+    function schedule() {
+        if (frame == null) frame = requestAnimationFrame(layout);
     }
-
-    window.addEventListener(
-        "resize",
-        scheduleUpdate
-    );
-
-    window.addEventListener(
-        "orientationchange",
-        () => {
-
-            scheduleUpdate();
-
-            setTimeout(scheduleUpdate, 350);
-        }
-    );
-
-    if (window.visualViewport) {
-
-        window.visualViewport.addEventListener(
-            "resize",
-            scheduleUpdate
-        );
+    function transition() {
+        schedule();
+        clearTimeout(settle);
+        clearTimeout(finalCheck);
+        settle = setTimeout(schedule, 280);
+        finalCheck = setTimeout(schedule, 650);
     }
-
-    document.addEventListener(
-        "focusin",
-        event => {
-
-            if (
-                event.target.matches(
-                    "input, textarea"
-                )
-            ) {
-
-                scheduleUpdate();
-
-                setTimeout(scheduleUpdate, 350);
-            }
-        }
-    );
-
-    document.addEventListener(
-        "focusout",
-        () => {
-
-            setTimeout(scheduleUpdate, 350);
-        }
-    );
-
-    window.addEventListener(
-        "pageshow",
-        scheduleUpdate
-    );
-
-    scheduleUpdate();
-
-    console.log("============================");
-    console.log("MOBILE INTERFACE READY");
-    console.log("Responsive Layout: Enabled");
-    console.log("Viewport Adjustment: Enabled");
-    console.log("============================");
-
+    view?.addEventListener("resize", schedule);
+    view?.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("resize", schedule);
+    window.addEventListener("orientationchange", transition);
+    window.addEventListener("pageshow", transition);
+    document.addEventListener("focusin", transition);
+    document.addEventListener("focusout", transition);
+    schedule();
 })();

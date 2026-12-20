@@ -1,0 +1,33 @@
+/* Almousamimin: Telegram-inspired dark interface, RTL preserved */
+.app { --tg-panel:#17212b; --tg-field:#242f3d; --tg-accent:#5288c1; --tg-muted:#91a3b5; background:#0e1621; }
+.app .sidebar {background:var(--tg-panel);border-color:#101923;}
+.app .sidebar-header {padding:12px 16px;gap:12px;border-color:#243240;}
+.app .sidebar-header h2 {font-size:19px;}
+.app .logo {width:38px;height:38px;border-radius:50%;box-shadow:none;}
+.app .profile {padding:12px 16px;gap:12px;}
+.app .search input {background:var(--tg-field);border-radius:22px;padding:10px 15px;box-shadow:none;}
+.app .actions button,.app .group-tabs button {background:var(--tg-field);color:#a9c9e7;border-radius:8px;box-shadow:none;}
+.app .group-tabs button.selected {background:#2b5278;color:white;}
+.app .chat-list,.app .groups-list {padding:0;}
+.app .chat-item,.app .group-item {margin:0;padding:10px 14px;min-height:68px;border-radius:0;gap:12px;transform:none;}
+.app .chat-item:hover,.app .group-item:hover {background:#202e3c;}
+.app .chat-item.active,.app .group-item.active {background:#2b5278;}
+.app .avatar,.app .group-avatar {border-radius:50%;box-shadow:none;background-color:#5288c1;}
+.app .chat-info h3,.app .group-information h3 {font-size:15px;margin-bottom:5px;}
+.app .chat-info p,.app .group-information p {color:var(--tg-muted);font-size:13px;}
+.app .chat-area {background:#0e1621;}
+.app .chat-header {background:var(--tg-panel);border-color:#101923;gap:12px;min-height:64px;}
+.app .chat-header .avatar {width:44px;height:44px;font-size:18px;}
+.app .chat-header h3 {font-size:16px;}
+.app .messages {background-color:#0e1621;background-image:radial-gradient(circle at 15% 20%,#20354955 0,transparent 45%),radial-gradient(circle at 80% 75%,#24394b44 0,transparent 45%);gap:6px;padding:16px clamp(12px,4vw,64px);}
+.app .messages > :is(.sent,.received):not(.sticker-message) {background:#182533;color:#f2f5f8;border:0;border-radius:13px 13px 13px 4px;box-shadow:0 1px 2px #0003;max-width:min(82%,38rem);padding:8px 12px 6px;line-height:1.5;min-width:0;}
+.app .messages > .sent:not(.sticker-message) {background:#2b5278;border-radius:13px 13px 4px 13px;}
+.app .messages .message-time {color:#a6bed2;font-size:11px;opacity:1;}
+.app .messages .message-author {color:#82b7e6;font-size:13px;}
+.app .message-box {background:var(--tg-panel);border-color:#101923;gap:8px;}
+.app .message-box input {background:var(--tg-field);border-radius:24px;box-shadow:none;}
+.app .message-box .send-btn {background:var(--tg-accent);border-radius:24px;box-shadow:none;}
+.app .message-box .send-btn:hover {background:#659bd0;}
+.app #logoutBtn {background:transparent;color:#e28b94;border:1px solid #49323c;}
+.app #startChat {background:var(--tg-accent);box-shadow:none;}
+@media(max-width:768px){.app .messages{padding:10px 8px;}.app .messages > :is(.sent,.received):not(.sticker-message){max-width:88%;}.app .chat-header{min-height:64px;}.app .message-box{gap:4px;}.app .message-box .send-btn{padding:6px 10px;}.app .sidebar-header{min-height:56px;}}

@@ -384,7 +384,7 @@ module.exports = function (app, io, requireLogin) {
 
                             original.id AS originalId,
 
-                            original.message AS originalText,
+                            CASE WHEN original.is_deleted = 0 THEN substr(original.message,1,180) END AS originalText,
 
                             original.is_deleted AS deleted,
 
@@ -471,7 +471,7 @@ module.exports = function (app, io, requireLogin) {
 
                             original.id AS originalId,
 
-                            original.message AS originalText,
+                            CASE WHEN original.is_deleted = 0 THEN substr(original.message,1,180) END AS originalText,
 
                             original.is_deleted AS deleted,
 
@@ -509,6 +509,7 @@ module.exports = function (app, io, requireLogin) {
 
                 }
 
+                res.set("Cache-Control","no-store");
                 res.json(replies);
 
             } catch (error) {

@@ -1,390 +1,77 @@
-(function () {
-
-    const readMessages = new Set();
-    const reportedMessages = new Set();
-    const pendingMessages = new Set();
-
-    let loadTimer;
-    let reportTimer;
-    let activeUserId = null;
-
-    function getActiveUserId() {
-
-        if (window.getActiveGroupId?.()) {
-            return null;
-        }
-
-        if (!selectedUser) {
-            return null;
-        }
-
-        return Number(selectedUser.id);
+(() => {
+    const drafts = new Map();
+    const active = type => type === "group" ? window.getActiveGroupId?.() : selectedUser?.id;
+    function clear(type) {
+        drafts.get(type)?.bar.remove();
+        drafts.delete(type);
     }
-
-    // Update message checkmarks
-
-    function updateReceipt(messageId, animate = false) {
-
-        const id = Number(messageId);
-
-        readMessages.add(id);
-
-        const elements = document.querySelectorAll(
-            `[data-receipt-id="${id}"]`
-        );
-
-        elements.forEach(element => {
-
-            element.textContent = "✓✓";
-
-            element.classList.remove("sent");
-            element.classList.add("read");
-
-            element.title = "تمت القراءة";
-
-            if (animate) {
-
-                element.classList.add("just-read");
-
-                setTimeout(() => {
-                    element.classList.remove("just-read");
-                }, 400);
-            }
+    function excerpt(value) {
+        const text = String(value || "").trim().replace(/\s+/g," ") || "مرفق";
+        const chars = Array.from(text);
+        return chars.length > 110 ? chars.slice(0,110).join("")+"…" : text;
+    }
+    function begin(type, id, original) {
+        if (active(type) !== id || original.is_deleted) return;
+        clear(type);
+        const form = document.getElementById(type==="group"?"groupMessageForm":"messageForm");
+        const field = document.getElementById(type==="group"?"groupMessageInput":"messageInput");
+        const bar = document.createElement("div");
+        bar.className = "reply-preview";
+        bar.innerHTML = '<div class="reply-preview-info"><strong></strong><p dir="auto"></p></div><button class="reply-cancel" type="button" aria-label="إلغاء الرد">×</button>';
+        bar.querySelector("strong").textContent = "↩ رد على " + original.fullname;
+        bar.querySelector("p").textContent = excerpt(original.message);
+        bar.querySelector("button").onclick = () => {clear(type);field.focus({preventScroll:true});};
+        const list = form.parentElement.querySelector(".messages");
+        const bottom = list.scrollHeight-list.clientHeight-list.scrollTop<90;
+        form.before(bar);
+        drafts.set(type,{id,originalId:original.id,bar});
+        field.focus({preventScroll:true});
+        if (bottom) list.scrollTop=list.scrollHeight;
+    }
+    function render(bubble,message,quote,type,id) {
+        bubble.dataset.chatMessage=message.id;
+        if (message.is_deleted) return;
+        if (quote) {
+            const card=document.createElement("button");
+            card.type="button";
+            card.className="quoted-message";
+            card.innerHTML='<strong></strong><p dir="auto"></p>';
+            card.querySelector("strong").textContent=quote.deleted?"رسالة محذوفة":"↩ "+quote.fullname;
+            card.querySelector("p").textContent=quote.deleted?"حُذفت الرسالة الأصلية":excerpt(quote.originalText);
+            card.disabled=Boolean(quote.deleted);
+            card.onclick=e=>{
+                e.stopPropagation();
+                const box=bubble.parentElement;
+                const source=box.querySelector('[data-chat-message="'+Number(quote.originalId)+'"]');
+                if(!source) return alert("الرسالة الأصلية أقدم من الرسائل المحمّلة حالياً.");
+                box.scrollTop+=source.getBoundingClientRect().top-box.getBoundingClientRect().top-
+                    Math.max(0,(box.clientHeight-source.offsetHeight)/2);
+                source.classList.add("reply-target");
+                setTimeout(()=>source.classList.remove("reply-target"),1400);
+            };
+            bubble.querySelector(".message-author")?.after(card);
+        }
+        bubble.addEventListener("click",event=>{
+            if(event.target.closest("button,a,input,audio,video,img,[role=button],.message-author,.message-reactions,.forward-label") ||
+               window.getSelection()?.toString()) return;
+            bubble.querySelector(".message-options-btn")?.click();
         });
     }
-
-    // Load previously read messages
-
-    async function loadReceipts(userId) {
-
-        if (!userId) return;
-
+    async function load(type,id) {
         try {
-
-            const receipts = await request(
-                "/read-receipts/" + userId
-            );
-
-            if (!Array.isArray(receipts)) return;
-
-            receipts.forEach(receipt => {
-                updateReceipt(receipt.message_id);
-            });
-
+            const rows=await request("/reply-list/"+type+"/"+id,{cache:"no-store"});
+            return new Map(rows.map(row=>[row.messageId,row]));
         } catch (error) {
-
-            console.error(
-                "Load Read Receipts Error:",
-                error
-            );
+            console.error("Reply previews unavailable",error);
+            return new Map();
         }
     }
-
-    // Check if a message is visible
-
-    function isVisible(element) {
-
-        if (!element.isConnected) return false;
-
-        const rect = element.getBoundingClientRect();
-
-        if (!rect.width || !rect.height) {
-            return false;
-        }
-
-        let top = Math.max(rect.top, 0);
-        let bottom = Math.min(
-            rect.bottom,
-            window.innerHeight
-        );
-
-        let left = Math.max(rect.left, 0);
-        let right = Math.min(
-            rect.right,
-            window.innerWidth
-        );
-
-        let parent = element.parentElement;
-
-        while (parent) {
-
-            const style = getComputedStyle(parent);
-
-            if (
-                style.visibility === "hidden" ||
-                style.display === "none"
-            ) {
-                return false;
-            }
-
-            const bounds = parent.getBoundingClientRect();
-
-            if (style.overflowY !== "visible") {
-                top = Math.max(top, bounds.top);
-                bottom = Math.min(bottom, bounds.bottom);
-            }
-
-            if (style.overflowX !== "visible") {
-                left = Math.max(left, bounds.left);
-                right = Math.min(right, bounds.right);
-            }
-
-            parent = parent.parentElement;
-        }
-
-        return (
-            bottom - top >= Math.min(30, rect.height) &&
-            right > left
-        );
+    function get(type,id) {
+        const draft=drafts.get(type);
+        return draft?.id===id ? draft : null;
     }
-
-    // Send read status to server
-
-    async function reportVisibleMessages() {
-
-        if (
-            document.hidden ||
-            !document.hasFocus()
-        ) {
-            return;
-        }
-
-        const senderId = getActiveUserId();
-
-        if (!senderId) return;
-
-        const bubbles = document.querySelectorAll(
-            "[data-incoming-message]"
-        );
-
-        const ids = [];
-
-        for (const bubble of bubbles) {
-
-            const id = Number(
-                bubble.dataset.incomingMessage
-            );
-
-            const sender = Number(
-                bubble.dataset.receiptSender
-            );
-
-            if (sender !== senderId) continue;
-
-            if (reportedMessages.has(id)) continue;
-
-            if (pendingMessages.has(id)) continue;
-
-            if (!isVisible(bubble)) continue;
-
-            ids.push(id);
-
-            if (ids.length >= 100) break;
-        }
-
-        if (!ids.length) return;
-
-        ids.forEach(id => pendingMessages.add(id));
-
-        try {
-
-            await request("/mark-messages-read", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    senderId,
-                    messageIds: ids
-                })
-            });
-
-            ids.forEach(id => {
-                reportedMessages.add(id);
-            });
-
-        } catch (error) {
-
-            console.error(
-                "Mark Messages Read Error:",
-                error
-            );
-
-        } finally {
-
-            ids.forEach(id => {
-                pendingMessages.delete(id);
-            });
-        }
+    function sent(type,draft) {
+        if (draft && drafts.get(type)===draft) clear(type);
     }
-
-    function scheduleReadCheck() {
-
-        clearTimeout(reportTimer);
-
-        reportTimer = setTimeout(
-            reportVisibleMessages,
-            350
-        );
-    }
-
-    // Attach checkmarks to private messages
-
-    const originalActions = window.bindMessageActions;
-
-    if (typeof originalActions !== "function") {
-
-        console.error(
-            "Message actions are not loaded"
-        );
-
-        return;
-    }
-
-    window.bindMessageActions = function (
-        bubble,
-        message,
-        type,
-        conversationId
-    ) {
-
-        originalActions(
-            bubble,
-            message,
-            type,
-            conversationId
-        );
-
-        if (type !== "private") return;
-
-        if (Number(message.is_deleted)) return;
-
-        const messageId = Number(message.id);
-        const senderId = Number(message.sender_id);
-        const userId = Number(conversationId);
-
-        if (
-            !Number.isSafeInteger(messageId) ||
-            !Number.isSafeInteger(senderId)
-        ) {
-            return;
-        }
-
-        // Messages sent by me
-
-        if (senderId === Number(currentUser.id)) {
-
-            if (!bubble.querySelector(".read-receipt")) {
-
-                const receipt = document.createElement("span");
-
-                receipt.className = "read-receipt sent";
-
-                receipt.dataset.receiptId = messageId;
-
-                receipt.textContent = "✓";
-
-                receipt.title = "تم الإرسال";
-
-                bubble.appendChild(receipt);
-
-                if (readMessages.has(messageId)) {
-                    updateReceipt(messageId);
-                }
-            }
-
-            clearTimeout(loadTimer);
-
-            loadTimer = setTimeout(() => {
-                loadReceipts(userId);
-            }, 150);
-
-        } else {
-
-            // Messages received from another user
-
-            bubble.dataset.incomingMessage = messageId;
-
-            bubble.dataset.receiptSender = senderId;
-
-            scheduleReadCheck();
-        }
-    };
-
-    // Real-time socket updates
-
-    socket.on("messages-read", data => {
-
-        if (!Array.isArray(data.messageIds)) {
-            return;
-        }
-
-        data.messageIds.forEach(id => {
-            updateReceipt(id, true);
-        });
-    });
-
-    socket.on("connect", () => {
-
-        loadReceipts(getActiveUserId());
-
-        scheduleReadCheck();
-    });
-
-    // Detect when the user returns to the chat
-
-    window.addEventListener("focus", () => {
-
-        loadReceipts(getActiveUserId());
-
-        scheduleReadCheck();
-    });
-
-    document.addEventListener(
-        "visibilitychange",
-        () => {
-
-            if (!document.hidden) {
-
-                loadReceipts(getActiveUserId());
-
-                scheduleReadCheck();
-            }
-        }
-    );
-
-    document.addEventListener(
-        "scroll",
-        scheduleReadCheck,
-        true
-    );
-
-    window.addEventListener(
-        "resize",
-        scheduleReadCheck
-    );
-
-    // Detect conversation changes
-
-    setInterval(() => {
-
-        const userId = getActiveUserId();
-
-        if (userId !== activeUserId) {
-
-            activeUserId = userId;
-
-            if (userId) {
-                loadReceipts(userId);
-                scheduleReadCheck();
-            }
-        }
-
-    }, 500);
-
-    console.log("Read Receipts Interface Ready");
-
+    window.chatReplies={begin,clear,render,load,get,sent};
 })();

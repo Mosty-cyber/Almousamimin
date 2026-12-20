@@ -1,280 +1,91 @@
-(function () {
-
-    let lastNotification = null;
-
-    // Check browser support
-
-    function supported() {
-
-        return (
-            "Notification" in window &&
-            window.isSecureContext
-        );
+(() => {
+    const button=document.createElement("button");
+    button.id="desktopNotificationBtn";
+    button.type="button";
+    button.innerHTML='<span class="desktop-notification-label"></span><span class="desktop-notification-switch"></span>';
+    const label=button.firstChild;
+    const toggle=button.lastChild;
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+    const installed=matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const supported=isSecureContext && "Notification" in window &&
+        "serviceWorker" in navigator && "PushManager" in window;
+    let registration, key, enabled=false, busy=false, started=false, syncTime=0;
+    function draw(){
+        label.textContent=enabled?"🔔 إشعارات الهاتف":"🔕 إشعارات الهاتف";
+        toggle.classList.toggle("enabled",enabled);
+        button.setAttribute("aria-pressed",String(enabled));
+        button.disabled=busy;
     }
-
-    // Save settings for each user
-
-    function settingsKey() {
-
-        return "designers_desktop_" + currentUser.id;
+    function visibility(){
+        if(socket.connected) socket.emit("push-visibility",!document.hidden && document.hasFocus());
     }
-
-    function isEnabled() {
-
-        return (
-            supported() &&
-            Notification.permission === "granted" &&
-            localStorage.getItem(settingsKey()) === "on"
-        );
+    socket.on("connect",visibility);
+    for(const name of ["focus","blur","pageshow"]) window.addEventListener(name,visibility);
+    document.addEventListener("visibilitychange",visibility);
+    async function device(action,subscription){
+        const response=await fetch("/push/device",{method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({action,subscription})});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok) throw Error(data.message || "تعذّر تسجيل الجهاز. أعد فتح التطبيق.");
+        return data.enabled;
     }
-
-    // Display desktop notification
-
-    function showNotification(test = false) {
-
-        if (!isEnabled()) return;
-
-        if (
-            !test &&
-            !document.hidden &&
-            document.hasFocus()
-        ) {
-            return;
-        }
-
+    async function prepare(){
+        const response=await fetch("/push/key",{cache:"no-store"});
+        if(!response.ok) throw Error("خدمة إشعارات الهاتف غير متاحة على الخادم حالياً.");
+        const data=await response.json();
+        key=Uint8Array.from(atob(data.key.replace(/-/g,"+").replace(/_/g,"/")+"="),c=>c.charCodeAt(0));
+        await navigator.serviceWorker.register("/push-worker.js",{scope:"/"});
+        registration=await navigator.serviceWorker.ready;
+    }
+    async function sync(){
+        if(!supported || busy || (ios && !installed)) return;
+        busy=true; draw();
         try {
-
-            if (lastNotification) {
-                lastNotification.close();
-            }
-
-            const notification = new Notification(
-                "المصمّمين",
-                {
-                    body: test
-                        ? "تم تفعيل الإشعارات بنجاح ✅"
-                        : "لديك رسالة جديدة 📩",
-
-                    icon: "/images/logo.jpeg",
-
-                    badge: "/images/icon-512.png",
-
-                    tag: "designers-" + currentUser.id,
-
-                    dir: "rtl",
-
-                    lang: "ar",
-
-                    silent: true
-                }
-            );
-
-            lastNotification = notification;
-
-            notification.onclick = function () {
-
-                window.focus();
-
-                notification.close();
-            };
-
-            notification.onclose = function () {
-
-                if (lastNotification === notification) {
-                    lastNotification = null;
-                }
-            };
-
-            setTimeout(() => {
-                notification.close();
-            }, 8000);
-
-        } catch (error) {
-
-            console.error(
-                "Desktop notification error:",
-                error
-            );
-
-            if (test) {
-
-                alert(
-                    "تعذر عرض الإشعار على هذا الجهاز"
-                );
-            }
-        }
+            if(!registration) await prepare();
+            const sub=await registration.pushManager.getSubscription();
+            enabled=!!sub && Notification.permission==="granted" && await device("sync",sub);
+            syncTime=Date.now();
+        } catch { enabled=false; }
+        finally {busy=false;draw();}
     }
-
-    // Create notification settings button
-
-    function createNotificationButton() {
-
-        if (
-            document.getElementById(
-                "desktopNotificationBtn"
-            )
-        ) {
-            return;
-        }
-
-        const closeButton =
-            document.getElementById("closeMenu");
-
-        if (!closeButton) return;
-
-        const button = document.createElement("button");
-
-        button.id = "desktopNotificationBtn";
-
-        button.type = "button";
-
-        const label = document.createElement("span");
-
-        label.className = "desktop-notification-label";
-
-        const toggle = document.createElement("span");
-
-        toggle.className = "desktop-notification-switch";
-
-        button.append(label, toggle);
-
-        closeButton.parentNode.insertBefore(
-            button,
-            closeButton
-        );
-
-        function updateButton() {
-
-            const enabled = isEnabled();
-
-            label.textContent = enabled
-                ? "🔔 إشعارات الجهاز"
-                : "🔕 إشعارات الجهاز";
-
-            toggle.classList.toggle(
-                "enabled",
-                enabled
-            );
-
-            button.setAttribute(
-                "aria-pressed",
-                String(enabled)
-            );
-        }
-
-        button.addEventListener("click", async () => {
-
-            if (!supported()) {
-
-                alert(
-                    "الإشعارات غير متاحة في هذا المتصفح أو الاتصال"
-                );
-
+    button.onclick=async()=>{
+        if(ios && !installed) return alert("افتح الموقع في Safari ثم مشاركة ← إضافة إلى الشاشة الرئيسية. افتح التطبيق من الأيقونة وفعّل الإشعارات.");
+        if(!supported) return alert("إشعارات الهاتف غير مدعومة هنا. على الآيفون استخدم iOS 16.4 أو أحدث وافتح التطبيق من الشاشة الرئيسية.");
+        if(busy) return;
+        busy=true;draw();
+        try {
+            if(!registration) {await prepare();alert("الخدمة جاهزة. اضغط مجدداً لتفعيل الإشعارات.");return;}
+            const manager=registration.pushManager;
+            if(enabled){
+                const sub=await manager.getSubscription();
+                if(sub) {await device("disable",sub);enabled=false;await sub.unsubscribe();}
+                enabled=false;
                 return;
             }
-
-            if (isEnabled()) {
-
-                localStorage.setItem(
-                    settingsKey(),
-                    "off"
-                );
-
-                if (lastNotification) {
-                    lastNotification.close();
-                }
-
-                updateButton();
-
-                return;
+            const permission=await Notification.requestPermission();
+            if(permission!=="granted") return alert("اسمح بالإشعارات للتطبيق من إعدادات الجهاز.");
+            let sub=await manager.getSubscription();
+            if(sub && sub.options.applicationServerKey &&
+                String(new Uint8Array(sub.options.applicationServerKey))!==String(key)){
+                await sub.unsubscribe();sub=null;
             }
-
-            try {
-
-                let permission = Notification.permission;
-
-                if (permission === "default") {
-
-                    permission =
-                        await Notification.requestPermission();
-                }
-
-                if (permission === "granted") {
-
-                    localStorage.setItem(
-                        settingsKey(),
-                        "on"
-                    );
-
-                    updateButton();
-
-                    showNotification(true);
-
-                } else if (permission === "denied") {
-
-                    alert(
-                        "الإشعارات محظورة. فعّلها من إعدادات الموقع في Chrome."
-                    );
-                }
-
-            } catch (error) {
-
-                console.error(
-                    "Permission Error:",
-                    error
-                );
-            }
-        });
-
-        window.addEventListener("focus", updateButton);
-
-        updateButton();
+            sub ||= await manager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+            enabled=await device("enable",sub);
+            syncTime=Date.now();
+        } catch(error){alert(error.message || "تعذر تفعيل إشعارات الهاتف.");}
+        finally {busy=false;draw();}
+    };
+    function start(){
+        if(started || !currentUser?.id) return;
+        started=true;
+        document.getElementById("closeMenu").before(button);
+        draw();visibility();sync();
     }
-
-    // Listen for incoming messages
-
-    window.addEventListener(
-        "designers-new-message",
-        () => {
-
-            if (
-                typeof currentUser !== "undefined" &&
-                currentUser?.id
-            ) {
-                showNotification();
-            }
-        }
-    );
-
-    // Close notification when returning
-
-    window.addEventListener("focus", () => {
-
-        if (lastNotification) {
-            lastNotification.close();
-        }
+    window.addEventListener("account-loaded",start);
+    start();
+    document.addEventListener("visibilitychange",()=>{
+        if(started && !document.hidden && Date.now()-syncTime>60000) sync();
     });
-
-    // Wait for account information
-
-    const timer = setInterval(() => {
-
-        if (
-            typeof currentUser !== "undefined" &&
-            currentUser &&
-            currentUser.id &&
-            document.getElementById("closeMenu")
-        ) {
-
-            clearInterval(timer);
-
-            createNotificationButton();
-
-            console.log("==========================");
-            console.log("DESKTOP NOTIFICATIONS READY");
-            console.log("==========================");
-        }
-
-    }, 300);
-
+    setInterval(()=>{if(started && !document.hidden) sync();}, 30*60*1000);
 })();

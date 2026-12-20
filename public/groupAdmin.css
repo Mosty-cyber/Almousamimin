@@ -142,3 +142,11 @@
     }
 
 }
+.admin-dialog p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:#c2d5ea}
+.admin-dialog .moderation-controls {margin-top:14px;padding:12px;border:1px solid #345473;border-radius:15px;color:#9cd7ff}
+.admin-dialog select,.admin-dialog textarea {
+    display:block;width:100%;padding:12px;font:inherit;font-size:16px;background:#10253c;
+    color:white;border:1px solid #386085;border-radius:12px;margin-top:10px;direction:rtl;
+}
+.admin-dialog .moderation-controls p {font-size:13px;margin:9px 0}
+.admin-dialog textarea {resize:vertical;box-sizing:border-box}
