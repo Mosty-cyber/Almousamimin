@@ -1,0 +1,3 @@
+.chat-gifts{background:#13263c;color:#edf4ff;border:1px solid #39516c;border-radius:18px;padding:20px;width:min(480px,90vw);max-height:85vh;overflow:auto}.chat-gifts::backdrop{background:#0009}.chat-gifts button,.chat-gifts select{background:#294b70;color:white;border:1px solid #47617d;border-radius:10px;padding:10px;margin:4px;cursor:pointer}.chat-gifts select{max-width:100%;width:100%}.chat-gift-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.chat-gifts p{overflow-wrap:anywhere}
+
+.verified-gift-card{text-align:center;padding:12px;min-width:140px;border:1px solid #d4af3766;border-radius:12px;margin:4px}.verified-gift-card strong{display:block;font-size:42px}.verified-gift-card small{display:block;opacity:.8;margin-top:5px}

@@ -244,6 +244,25 @@
 
             deleteButton.hidden = !user.avatar;
 
+            const gallery = document.createElement('section');
+            gallery.className = 'gift-gallery';
+            const heading = document.createElement('h3');
+            heading.textContent = '🎁 هداياي المستلمة';
+            const items = document.createElement('div');
+            items.className = 'gift-gallery-items';
+            items.textContent = 'جاري التحميل…';
+            gallery.append(heading, items);
+            profileDialog.append(gallery);
+            window.giftCustomization?.(gallery,user.id,true);
+            window.businessAppearancePanel?.(gallery);
+            fetch('/api/business/gifts', {cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+                items.replaceChildren();
+                const counts = new Map();
+                for(const gift of data.received) counts.set(gift.gift_id,(counts.get(gift.gift_id)||0)+1);
+                for(const [id,count] of counts){const g=data.catalog.find(x=>x.id===id);if(!g)continue;const tile=document.createElement('span');tile.textContent=g.emoji+' '+g.name+' × '+count;items.append(tile);}
+                if(!items.children.length)items.textContent='لا توجد هدايا بعد';
+                else {const note=document.createElement('small');note.textContent='آخر 50 هدية مستلمة';gallery.append(note);}
+            }).catch(()=>{items.textContent='تعذر تحميل الهدايا';});
             if (!profileDialog.open) {
 
                 profileDialog.showModal();

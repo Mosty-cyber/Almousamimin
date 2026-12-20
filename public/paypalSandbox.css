@@ -1,0 +1,37 @@
+#paypalSandboxPanel{background:#14263b;border:1px solid #5087b6}#paypalSandboxPanel[hidden]{display:none!important}#paypalSandboxPanel .pp-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}#paypalSandboxPanel .pp-header span{color:#f7ce73;border:1px solid #a98341;padding:6px 12px;border-radius:8px;font-size:13px}#paypalSandboxPanel select{display:block;width:100%;padding:12px;margin:8px 0;border-radius:8px;color:#edf4ff;background:#091629;border:1px solid #526f88;font:inherit}#paypalSandboxPanel #ppCreate{background:#ffc439;color:#182b52;font-weight:700;cursor:pointer}#paypalSandboxPanel button:disabled{opacity:.55;cursor:wait}#paypalSandboxPanel .pp-order{border:1px solid #405e7c;background:#0e2035;border-radius:12px;padding:14px;margin:12px 0}#paypalSandboxPanel .pp-order p{overflow-wrap:anywhere}#paypalSandboxPanel .pp-order .pp-actions{display:flex;gap:8px;flex-wrap:wrap}#paypalSandboxPanel .pp-actions button{width:auto;flex:1 1 140px;cursor:pointer}#paypalSandboxPanel .pp-completed{color:#7cbfa8}#paypalSandboxPanel .pp-failed{color:#f2a2af}
+#paypalSandboxPanel .pp-wallet{padding:16px;background:#0c1c30;border:1px solid #385875;border-radius:12px;margin:16px 0}
+#paypalSandboxPanel .pp-wallet h3{margin:0 0 14px}
+#paypalSandboxPanel .pp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+#paypalSandboxPanel .pp-stats>div{padding:12px;background:#172b43;border-radius:9px;display:flex;flex-direction:column;gap:8px}
+#paypalSandboxPanel .pp-stats span{font-size:.85rem;color:#c3d2e1}
+#paypalSandboxPanel .pp-stats strong{font-size:1.3rem;color:#f7ce73;overflow-wrap:anywhere}
+#paypalSandboxPanel #ppVerified,#paypalSandboxPanel #ppMemberships{font-size:.85rem;color:#c3d2e1}
+#ppCheckout[hidden],#ppOwnerReport[hidden]{display:none!important}
+#ppCheckout,#ppOwnerReport{background:#102238;border:1px solid #426b92}
+#ppCheckout .pp-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#ppCheckout .pp-header span{font-size:13px;color:#f7ce73;border:1px solid #a98341;border-radius:8px;padding:6px 10px}
+.pp-product{display:flex;flex-direction:column;gap:10px;margin:0}
+.pp-product h2,.pp-product h3,.pp-product p{margin:0}
+.pp-product p{font-size:.85rem;color:#c3d2e1;flex:1}
+.pp-product button.pp-buy,#ppCheckout #ppCreate{background:#ffc439;color:#162842;font-weight:bold;cursor:pointer}
+.pp-product button:disabled,#ppCheckout button:disabled{opacity:.6;cursor:wait}
+.pp-checkout-item{display:flex;justify-content:space-between;gap:14px;background:#0a1729;border:1px solid #3b5d7f;border-radius:10px;padding:16px;flex-wrap:wrap}
+#ppCheckout .pp-actions{display:flex;gap:10px;flex-wrap:wrap}
+#ppCheckout .pp-actions button{flex:1 1 155px;width:auto}
+#ppOwnerReport .pp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+#ppOwnerReport .pp-stats>div{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:#0c1a2c}
+#ppOwnerReport .pp-stats span{font-size:.85rem;color:#bcd1e4}
+#ppOwnerReport .pp-stats strong{font-size:1.25rem;color:#f7ce73;overflow-wrap:anywhere}
+.pp-report-order{border-bottom:1px solid #36516d;padding:8px 0;overflow-wrap:anywhere}
+.pp-report-order p{margin:5px 0}
+
+#ppRefundSummary{font-size:.85rem;color:#c3d2e1}
+.pp-refunded{color:#f4b7bb}.pp-pending{color:#f7ce73}
+#ppOwnerReport .pp-refund-button{background:#713b47;color:#fff;border:1px solid #b56a75;max-width:300px;margin:8px 0;font-size:.9rem;cursor:pointer}
+#ppOwnerReport .pp-refund-button:disabled{opacity:.55;cursor:wait}
+
+.pp-checked{color:#7cbfa8}
+#ppOwnerReport .pp-check-button{background:#254760;color:#edf7ff;border:1px solid #5688aa;max-width:300px;margin:8px 0;font-size:.9rem;cursor:pointer}
+#ppOwnerReport .pp-check-button:disabled{opacity:.55;cursor:wait}
+
+#ppWebhookPanel{background:#0b1b2d;border:1px solid #385875;border-radius:12px;margin:16px 0;padding:16px}#ppWebhookEvents{font-size:.88rem;overflow-wrap:anywhere}

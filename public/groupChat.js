@@ -171,6 +171,10 @@
             await loadGroupMessages(true);
 
             groupMessageInput.focus({preventScroll: true});
+            if (activeGroup?.id === group.id && localStorage.getItem("groupEntryEffects") !== "off") {
+                fetch("/api/group-entry/" + group.id, {method:"POST", headers:{"Content-Type":"application/json","X-Business-Action":"1"},body:"{}"}).catch(console.error);
+            }
+
 
         } catch (error) {
 
@@ -179,6 +183,32 @@
         }
 
     };
+
+    const entryToggle = document.createElement("button");
+    entryToggle.type = "button";
+    entryToggle.style.cssText = "background:transparent;color:inherit;font-size:18px";
+    function updateEntryToggle() {
+        const enabled = localStorage.getItem("groupEntryEffects") !== "off";
+        entryToggle.textContent = enabled ? "✨" : "🔕";
+        entryToggle.title = enabled ? "تعطيل تأثيرات الدخول" : "تفعيل تأثيرات الدخول";
+        entryToggle.setAttribute("aria-label", entryToggle.title);
+    }
+    entryToggle.onclick = () => {localStorage.setItem("groupEntryEffects", localStorage.getItem("groupEntryEffects") === "off" ? "on" : "off");updateEntryToggle();};
+    updateEntryToggle();
+    document.getElementById("groupInfoBtn").before(entryToggle);
+    socket.on("business-group-entry", data => {
+        if (activeGroup?.id !== data.groupId || groupWindow.classList.contains("hidden") || localStorage.getItem("groupEntryEffects") === "off") return;
+        const colors = {vip:"#e9b949",premium:"#b88cff",creator:"#60d9ff"};
+        if (!colors[data.plan]) return;
+        groupWindow.querySelector(".business-entry-toast")?.remove();
+        const toast = document.createElement("div");
+        toast.className = "business-entry-toast";
+        toast.setAttribute("role","status");
+        toast.style.setProperty("--entry-color",colors[data.plan]);
+        toast.textContent = ({vip:"👑",premium:"💎",creator:"⚡"}[data.plan]) + " " + data.name + " دخل المجموعة";
+        groupMessagesBox.before(toast);
+        setTimeout(() => toast.remove(), 3000);
+    });
 
     // ==============================
     // Load Group Messages

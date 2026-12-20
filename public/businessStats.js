@@ -1,0 +1,8 @@
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-US');
+function rows(id,items,format){const root=el(id);root.replaceChildren();for(const item of items){const p=document.createElement('p');p.textContent=format(item);root.append(p);}if(!items.length)root.textContent='لا توجد بيانات';}
+async function refresh(){const b=el('refreshStats');b.disabled=true;try{const r=await fetch('/api/business/admin/stats',{cache:'no-store'});if(r.status===403||r.status===401)return;if(!r.ok)throw Error();const d=await r.json();const root=el('statsCards');root.replaceChildren();for(const [label,value] of [['المستخدمون',d.users],['VIP نشط',d.vip],['Premium نشط',d.premium],['عضويات منتهية',d.expired],['العملات المتداولة',d.coins],['الهدايا المرسلة',d.gifts],['عملات أنفقت على الهدايا',d.giftCoins],['عملات تجريبية مضافة',d.testCredits]]){const section=document.createElement('section');const h=document.createElement('h3');h.textContent=label;const strong=document.createElement('strong');strong.textContent=fmt(value);section.append(h,strong);root.append(section);}rows('statsMembers',d.memberships,m=>`${m.username} — ${m.plan} — ${m.expires_at>Date.now()?'نشطة':'منتهية'} — ${new Date(m.expires_at).toLocaleString('ar')}`);rows('statsLedger',d.transactions,t=>`${t.username||'—'} — ${t.action} — ${t.delta} — ${t.detail} — ${new Date(t.created_at).toLocaleString('ar')}`);el('statsStatus').textContent='تم تحديث الإحصائيات';}catch{el('statsStatus').textContent='تعذر تحميل الإحصائيات';}finally{b.disabled=false;}}
+el('refreshStats').addEventListener('click',refresh);refresh();
+})();

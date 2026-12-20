@@ -1,0 +1,3 @@
+.business-entry-toast { flex:none; text-align:center; padding:8px 12px; margin:4px 12px; border:1px solid var(--entry-color); border-radius:12px; color:var(--entry-color); background:#202030; box-shadow:0 0 14px var(--entry-color); animation:entry42 .35s ease-out; overflow-wrap:anywhere; }
+@keyframes entry42 { from {opacity:0;transform:translateY(-6px)} to {opacity:1;transform:translateY(0)} }
+@media(prefers-reduced-motion:reduce){.business-entry-toast{animation:none}}

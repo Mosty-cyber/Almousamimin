@@ -849,11 +849,14 @@ app.get("/messages/:id", requireLogin, (req, res) => {
             m.created_at,
          m.edited_at,
          m.is_deleted,
+            bg.gift_id AS verified_gift, bg.price AS gift_price,
             u.fullname,
             u.username,
             u.role
 
         FROM messages m
+        LEFT JOIN business_gift_messages gm ON gm.message_id=m.id
+        LEFT JOIN business_gifts bg ON bg.id=gm.gift_id AND bg.sender_id=m.sender_id AND bg.recipient_id=m.receiver_id
 
         JOIN users u ON u.id = m.sender_id
 
@@ -1025,6 +1028,7 @@ io.on("connection", (socket) => {
 
 require("./groups")(app, io, requireLogin);
 require("./groupAvatars")(app, io, requireLogin);
+require("./business")(app, requireLogin, io);
 
 require("./groupMessages")(app, io, requireLogin);
 

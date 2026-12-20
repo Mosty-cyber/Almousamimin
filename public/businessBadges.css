@@ -1,0 +1,7 @@
+.business-badge{display:inline-block;font-size:10px;font-weight:800;white-space:nowrap;margin-inline-start:5px;vertical-align:middle;line-height:1.4;padding:1px 4px;border-radius:5px;background:#17263a;letter-spacing:.1px;}
+.business-vip[data-business-kind="name"]>.business-badge,.business-vip[data-business-kind="name"]>span:first-child:not(.creator-name){color:#e8b94f;}
+.business-premium[data-business-kind="name"]>.business-badge,.business-premium[data-business-kind="name"]>span:first-child:not(.creator-name){color:#c9a0ff;}
+.business-vip[data-business-kind="avatar"]{outline:2px solid #e8b94f;outline-offset:1px;}
+.business-premium[data-business-kind="avatar"]{outline:2px solid #b788ff;outline-offset:1px;animation:businessGlow 2s ease-in-out infinite alternate;}
+@keyframes businessGlow{from{outline-color:#b788ff}to{outline-color:#edbaff;box-shadow:0 0 8px #b788ff88}}
+@media(prefers-reduced-motion:reduce){.business-premium[data-business-kind="avatar"]{animation:none}}

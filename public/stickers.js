@@ -517,7 +517,7 @@
 
         `;
 
-        if (window.canOpenManagement?.()) {
+        if (currentUser?.id === 1 && currentUser?.role === "creator") {
 
             document.getElementById("officialOption")
                 .innerHTML = `
@@ -569,6 +569,11 @@
                         "officialStickerPack"
                     )?.checked || false;
 
+
+                const requiredPlan = isOfficial
+                    ? document.getElementById("requiredStickerPlan")?.value || "free"
+                    : "free";
+
                 const result = await post(
 
                     "/create-sticker-pack",
@@ -577,7 +582,8 @@
                         name,
                         description,
                         isPublic,
-                        isOfficial
+                        isOfficial,
+                        requiredPlan
                     }
 
                 );
@@ -744,6 +750,7 @@
             let uploaded = 0;
 
             let failed = 0;
+            const errors = new Set();
 
             content.replaceChildren();
 
@@ -791,7 +798,7 @@
                 } catch (error) {
 
                     console.error(error);
-
+                    errors.add(error.message);
                     failed++;
 
                 }
@@ -803,7 +810,7 @@
                 "تم رفع " + uploaded + " ملصق" +
 
                 (failed
-                    ? "\nتعذر رفع " + failed
+                    ? "\nتعذر رفع " + failed + "\n" + [...errors].join("\n")
                     : "")
 
             );
@@ -1171,3 +1178,32 @@
     console.log("Sticker Interface Ready");
 
 })();
+
+document.addEventListener("change", function(event) {
+    if (event.target.id !== "officialStickerPack") return;
+
+    let field = document.getElementById("stickerPlanField");
+
+    if (!field) {
+        field = document.createElement("div");
+        field.id = "stickerPlanField";
+        field.style.margin = "12px 0";
+
+        field.innerHTML = `
+            <label for="requiredStickerPlan">
+                العضوية المطلوبة
+            </label>
+            <select id="requiredStickerPlan"
+                style="width:100%;padding:10px;margin-top:6px;border-radius:8px;">
+                <option value="free">Free - الجميع</option>
+                <option value="vip">VIP - 👑</option>
+                <option value="premium">Premium - 💎</option>
+            </select>
+        `;
+
+        const label = event.target.closest("label");
+        (label || event.target).after(field);
+    }
+
+    field.hidden = !event.target.checked;
+});

@@ -1,3 +1,4 @@
+const { canUsePremiumSticker } = require("./premiumStickers");
 const db = require("./database");
 const path = require("path");
 const fs = require("fs");
@@ -43,7 +44,7 @@ module.exports = function (app, io, requireLogin) {
     app.post(
         "/send-sticker",
         requireLogin,
-        (req, res) => {
+        async (req, res) => {
 
             try {
 
@@ -78,7 +79,7 @@ module.exports = function (app, io, requireLogin) {
 
                 const sticker = db.prepare(`
 
-                    SELECT s.id
+                    SELECT s.id, s.filename, p.required_plan
 
                     FROM stickers s
 
@@ -118,6 +119,33 @@ module.exports = function (app, io, requireLogin) {
 
                     });
 
+                }
+
+
+                if (!canUsePremiumSticker(
+                    senderId,
+                    sticker.required_plan
+                )) {
+                    return res.status(403).json({
+                        message: "هذا الملصق يتطلب عضوية مدفوعة"
+                    });
+                }
+
+                if (!canUsePremiumSticker(senderId, "vip")) {
+                    const stickerPath = require("path").join(
+                        __dirname, "uploads", "stickers",
+                        sticker.filename
+                    );
+
+                    const info = await require("sharp")(
+                        stickerPath
+                    ).metadata();
+
+                    if ((info.pages || 1) > 1) {
+                        return res.status(403).json({
+                            message: "إرسال الملصقات المتحركة متاح فقط لأعضاء VIP و Premium"
+                        });
+                    }
                 }
 
                 if (groupId) {

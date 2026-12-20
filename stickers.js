@@ -1,3 +1,4 @@
+const { canUsePremiumSticker } = require("./premiumStickers");
 const access = require("./adminAccess");
 const db = require("./database");
 const multer = require("multer");
@@ -7,6 +8,10 @@ const path = require("path");
 const fs = require("fs");
 
 module.exports = function (app, io, requireLogin) {
+    if (!db.prepare("PRAGMA table_info(sticker_packs)").all().some(c => c.name === "required_plan")) {
+        db.exec("ALTER TABLE sticker_packs ADD COLUMN required_plan TEXT NOT NULL DEFAULT 'free' CHECK(required_plan IN ('free','vip','premium'))");
+    }
+
 
     // ==============================
     // Stickers Folder
@@ -47,6 +52,16 @@ module.exports = function (app, io, requireLogin) {
     // ==============================
 
     function canAccessPack(packId, userId) {
+        const pack = db.prepare(
+            "SELECT required_plan FROM sticker_packs WHERE id = ?"
+        ).get(packId);
+
+        if (!pack || !canUsePremiumSticker(
+            userId, pack.required_plan
+        )) {
+            return false;
+        }
+
 
         return db.prepare(`
 
@@ -132,7 +147,7 @@ module.exports = function (app, io, requireLogin) {
                 // Only Creator Can Create Official Packs
 
                 if (isOfficial &&
-                    !access.isManager(user)) {
+                    !(user.id === 1 && user.role === "creator")) {
 
                     return res.status(403).json({
 
@@ -141,6 +156,19 @@ module.exports = function (app, io, requireLogin) {
 
                     });
 
+                }
+
+
+                const requiredPlan =
+                    req.body.requiredPlan || "free";
+
+                if (!["free", "vip", "premium"].includes(requiredPlan)) {
+                    return res.sendStatus(400);
+                }
+
+                if (requiredPlan !== "free" &&
+                    (!isOfficial || !(user.id === 1 && user.role === "creator"))) {
+                    return res.sendStatus(403);
                 }
 
                 const code = crypto
@@ -159,10 +187,11 @@ module.exports = function (app, io, requireLogin) {
                             description,
                             share_code,
                             is_official,
-                            is_public
+                            is_public,
+                            required_plan
                         )
 
-                        VALUES (?, ?, ?, ?, ?, ?)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
 
                     `).run(
 
@@ -176,7 +205,8 @@ module.exports = function (app, io, requireLogin) {
 
                         isOfficial ? 1 : 0,
 
-                        isPublic || isOfficial ? 1 : 0
+                        isPublic || isOfficial ? 1 : 0,
+                        requiredPlan
 
                     );
 
@@ -427,6 +457,7 @@ module.exports = function (app, io, requireLogin) {
                             req.file.buffer,
 
                             {
+                                animated: true,
                                 limitInputPixels: 25000000
                             }
 
@@ -434,6 +465,14 @@ module.exports = function (app, io, requireLogin) {
 
                         const metadata =
                             await image.metadata();
+
+                        if ((metadata.pages || 1) > 60) {
+                            return res.status(400).json({
+                                message: "الحد الأقصى 60 إطاراً للملصق المتحرك"
+                            });
+                        }
+
+
 
                         if (!["jpeg", "png", "webp"]
                             .includes(metadata.format)) {
@@ -457,7 +496,27 @@ module.exports = function (app, io, requireLogin) {
 
                         // Convert To Sticker
 
-                        const buffer = await image
+                        const isAnimated = (metadata.pages || 1) > 1;
+
+                        if (isAnimated && !canUsePremiumSticker(userId, "vip")) {
+                            return res.status(403).json({
+                                message: "رفع الملصقات المتحركة متاح فقط لأعضاء VIP و Premium"
+                            });
+                        }
+
+                        if (isAnimated && (
+                            metadata.format !== "webp" ||
+                            metadata.width !== 512 ||
+                            metadata.pageHeight !== 512
+                        )) {
+                            return res.status(400).json({
+                                message: "الملصق المتحرك يجب أن يكون WebP بحجم 512x512"
+                            });
+                        }
+
+                        const buffer = isAnimated
+                            ? req.file.buffer
+                            : await image
 
                             .rotate()
 
@@ -778,6 +837,19 @@ module.exports = function (app, io, requireLogin) {
 
                 });
 
+            }
+
+
+            const tier = db.prepare(
+                "SELECT required_plan FROM sticker_packs WHERE id = ?"
+            ).get(pack.id);
+
+            if (!tier || !canUsePremiumSticker(
+                userId, tier.required_plan
+            )) {
+                return res.status(403).json({
+                    message: "هذه الحزمة تتطلب عضوية مدفوعة"
+                });
             }
 
             db.prepare(`

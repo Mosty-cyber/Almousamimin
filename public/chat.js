@@ -74,6 +74,7 @@ function createRoleBadge(user) {
 function displayName(element, user) {
 
     element.replaceChildren();
+    window.businessDecorate?.(element,user,"name");
 
     const name = document.createElement("span");
 
@@ -108,6 +109,7 @@ function displayName(element, user) {
 function displayAvatar(element, user) {
 
     element.className = "avatar";
+    window.businessDecorate?.(element,user,"avatar");
 
     element.textContent =
         user.fullname.charAt(0).toUpperCase();
@@ -457,6 +459,11 @@ async function loadMessages() {
             mediaFiles.get(message.id)
         );
 
+        if(message.verified_gift && !message.is_deleted){
+            const catalog={rose:['🌹','وردة'],heart:['❤️','قلب'],bear:['🧸','دبدوب'],ring:['💍','خاتم'],crown:['👑','تاج'],diamond:['💎','ألماسة'],car:['🏎️','سيارة'],rocket:['🚀','صاروخ'],castle:['🏰','قصر']};
+            const gift=catalog[message.verified_gift];
+            if(gift){const card=document.createElement('div');card.className='verified-gift-card';const emoji=document.createElement('strong');emoji.textContent=gift[0];const label=document.createElement('div');label.textContent='هدية: '+gift[1];const price=document.createElement('small');price.textContent=message.gift_price+' 🪙 — هدية مؤكدة';card.append(emoji,label,price);text.hidden=true;text.style.display='none';bubble.append(card);}
+        }
         bubble.appendChild(time);
 
         window.chatReplies.render(bubble,message,quotes.get(message.id),"private",userId);

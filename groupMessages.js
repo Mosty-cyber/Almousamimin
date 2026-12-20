@@ -185,6 +185,23 @@ module.exports = function (app, io, requireLogin) {
         res.json({viewers});
     });
 
+    const entryCooldown = new Map();
+    app.post("/api/group-entry/:groupId", requireLogin, (req, res) => {
+        if (!req.is("application/json") || req.get("X-Business-Action") !== "1" || req.get("Sec-Fetch-Site") === "cross-site") return res.sendStatus(403);
+        const groupId = Number(req.params.groupId), user = req.currentUser;
+        if (!Number.isSafeInteger(groupId) || groupId < 1) return res.sendStatus(400);
+        if (!getMembership(groupId, user.id)) return res.sendStatus(403);
+        const plan = user.id === 1 && user.role === "creator" ? "creator" : require("./premiumStickers").getActivePlan(user.id);
+        if (!["creator", "vip", "premium"].includes(plan)) return res.json({shown:false});
+        const now = Date.now();
+        for (const [key, until] of entryCooldown) if (until <= now) entryCooldown.delete(key);
+        if (entryCooldown.has(user.id)) return res.json({shown:false});
+        entryCooldown.set(user.id, now + 60000);
+        const members = db.prepare(`SELECT gm.user_id FROM group_members gm WHERE gm.group_id=? AND NOT EXISTS (SELECT 1 FROM group_bans b WHERE b.group_id=gm.group_id AND b.user_id=gm.user_id)`).all(groupId);
+        for (const member of members) io.to("user-" + member.user_id).emit("business-group-entry", {groupId, plan, name:user.fullname || user.username});
+        res.json({shown:true});
+    });
+
     app.get(
         "/group-messages/:groupId",
         requireLogin,
