@@ -111,6 +111,65 @@ module.exports = function (app, io, requireLogin) {
     // Get Group Messages
     // ==============================
 
+    // A per-message receipt is independent of the unread counter's high-water mark.
+    db.exec(`
+        CREATE TABLE IF NOT EXISTS group_message_views (
+            message_id INTEGER NOT NULL REFERENCES group_messages(id) ON DELETE CASCADE,
+            viewer_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            seen_at INTEGER NOT NULL,
+            PRIMARY KEY(message_id, viewer_id)
+        ) WITHOUT ROWID;
+        CREATE INDEX IF NOT EXISTS group_views_viewer ON group_message_views(viewer_id);
+    `);
+
+    const markView = db.prepare(`
+        INSERT INTO group_message_views (message_id, viewer_id, seen_at)
+        SELECT id, @viewer, @now FROM group_messages
+        WHERE id=@id AND group_id=@group AND sender_id<>@viewer
+          AND COALESCE(is_deleted,0)=0
+        ON CONFLICT(message_id,viewer_id) DO NOTHING
+    `);
+    const markBatch = db.transaction((group, viewer, ids) => {
+        if (!getMembership(group, viewer)) return false;
+        const now = Date.now();
+        for (const id of new Set(ids)) markView.run({group,viewer,now,id});
+        return true;
+    });
+    const valid = n => Number.isSafeInteger(n) && n > 0;
+    app.post("/group-views/:groupId", requireLogin, (req,res) => {
+        const group = Number(req.params.groupId);
+        const ids = req.body?.messageIds;
+        if (!valid(group) || !Array.isArray(ids) || !ids.length ||
+            ids.length > 100 || !ids.every(valid)) {
+            return res.status(400).json({message:"بيانات المشاهدة غير صحيحة"});
+        }
+        if (!markBatch(group, req.currentUser.id, ids)) {
+            return res.status(403).json({message:"ليس لديك صلاحية"});
+        }
+        res.json({success:true});
+    });
+
+    app.get("/group-views/:groupId/:id", requireLogin, (req,res) => {
+        const group = Number(req.params.groupId), id = Number(req.params.id);
+        const sender = req.currentUser.id;
+        res.set("Cache-Control","no-store");
+        if (!valid(group) || !valid(id) || !getMembership(group,sender) ||
+            !db.prepare(`SELECT 1 FROM group_messages WHERE id=? AND group_id=?
+                AND sender_id=? AND COALESCE(is_deleted,0)=0`).get(id,group,sender)) {
+            return res.status(403).json({message:"قائمة المشاهدات غير متاحة"});
+        }
+        const viewers = db.prepare(`
+            SELECT u.fullname, u.username, v.seen_at
+            FROM group_message_views v JOIN users u ON u.id=v.viewer_id
+            JOIN group_members gm ON gm.user_id=u.id AND gm.group_id=?
+            WHERE v.message_id=? AND u.id<>?
+            AND NOT EXISTS (SELECT 1 FROM group_bans b
+                WHERE b.user_id=u.id AND b.group_id=gm.group_id)
+            ORDER BY v.seen_at DESC, u.id
+        `).all(group,id,sender);
+        res.json({viewers});
+    });
+
     app.get(
         "/group-messages/:groupId",
         requireLogin,

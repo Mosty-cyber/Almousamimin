@@ -800,7 +800,7 @@ item.dataset.unreadGroup = group.id;
             dialog.appendChild(membersTitle);
 
         if (
-            currentUser?.role === "creator" ||
+            window.canOpenManagement?.() ||
             ["owner", "superadmin", "admin"].includes(data.myRole)
         ) {
 
@@ -852,6 +852,7 @@ item.dataset.unreadGroup = group.id;
                     document.createElement("h4");
 
                 displayName(name, displayMember);
+                window.bindQuickRole?.(name, groupId, member.id);
 
                 const username =
                     document.createElement("p");

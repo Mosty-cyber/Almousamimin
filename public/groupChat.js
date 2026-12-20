@@ -256,6 +256,7 @@
                 document.createElement("span");
 
             displayName(authorName, message);
+            window.bindQuickRole?.(authorName, groupId, message.sender_id);
 
             const roleBadge =
                 createRoleBadge(message);
@@ -567,6 +568,10 @@
 
             }
 
+        });
+
+        window.addEventListener("account-loaded", () => {
+            if (activeGroup) loadGroupMessages().catch(console.error);
         });
 
         socket.on("group-admin-updated", data => {

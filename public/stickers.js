@@ -517,7 +517,7 @@
 
         `;
 
-        if (currentUser?.role === "creator") {
+        if (window.canOpenManagement?.()) {
 
             document.getElementById("officialOption")
                 .innerHTML = `
@@ -678,7 +678,7 @@
 
         if (
             pack.owner_id === currentUser.id ||
-            currentUser.role === "creator"
+            window.canOpenManagement?.()
         ) {
 
             content.appendChild(

@@ -15,7 +15,7 @@
 
         update: "🎁 تحديث جديد",
 
-        creator: "👑 رسالة من المطوّر"
+        creator: "👑 إعلان ذهبي"
     };
 
     // Create announcement dialog

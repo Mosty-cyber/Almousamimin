@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 const crypto = require("crypto");
 const { roles } = require("./roles");
@@ -417,7 +418,7 @@ module.exports = function (app, io, requireLogin) {
             // Invite code for group administrators
 
             if (roles[membership.role].level < 70 &&
-                req.currentUser.role !== "creator") {
+                !access.isManager(req.currentUser)) {
 
                 delete group.invite_code;
 

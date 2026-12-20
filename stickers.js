@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 const multer = require("multer");
 const sharp = require("sharp");
@@ -131,7 +132,7 @@ module.exports = function (app, io, requireLogin) {
                 // Only Creator Can Create Official Packs
 
                 if (isOfficial &&
-                    user.role !== "creator") {
+                    !access.isManager(user)) {
 
                     return res.status(403).json({
 
@@ -1019,7 +1020,7 @@ module.exports = function (app, io, requireLogin) {
                 }
 
                 if (pack.owner_id !== user.id &&
-                    user.role !== "creator") {
+                    !access.isManager(user)) {
 
                     return res.status(403).json({
 

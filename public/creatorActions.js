@@ -319,7 +319,7 @@
             if (user.protectedAccount) {
 
                 showFeedback(
-                    "🦅 حساب المطور محمي",
+                    "🦅 هذا الحساب محمي",
                     "#ffd700"
                 );
 

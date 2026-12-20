@@ -296,7 +296,7 @@
 
                 receipt.title = "تم الإرسال";
 
-                bubble.appendChild(receipt);
+                (bubble.querySelector(".message-time") || bubble).appendChild(receipt);
 
                 if (readMessages.has(messageId)) {
 

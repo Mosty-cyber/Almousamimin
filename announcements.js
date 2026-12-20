@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 
 module.exports = function (app, io, requireLogin) {
@@ -103,12 +104,12 @@ function requireAnnouncementSender(req, res, next) {
 
         if (
             req.body.type === "creator" &&
-            actor.role !== "creator"
+            !access.isManager(actor)
         ) {
 
             return res.status(403).json({
                 success: false,
-                message: "الإعلان الذهبي خاص بالمطور"
+                message: "الإعلان الذهبي للإدارة العليا"
             });
         }
 
@@ -124,7 +125,7 @@ function requireAnnouncementSender(req, res, next) {
 
         if (
             active &&
-            actor.role !== "creator" &&
+            !access.isManager(actor) &&
             active.creator_id !== actor.id &&
             (levels[active.author_role] || 100) >= levels[actor.role]
         ) {
@@ -180,8 +181,7 @@ function requireCreator(req, res, next) {
 
         if (
             !user ||
-            user.id !== 1 ||
-            user.role !== "creator"
+            !access.isManager(user)
         ) {
             return res.status(403).json({
                 success: false,

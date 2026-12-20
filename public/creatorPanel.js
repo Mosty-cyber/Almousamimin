@@ -7,7 +7,7 @@
 
     if (!dashboard) {
 
-        const timer = setInterval(() => {
+        function syncPanel() {
 
             if (
                 typeof currentUser === "undefined" ||
@@ -22,9 +22,9 @@
 
             if (!closeButton) return;
 
-            clearInterval(timer);
 
-            if (Number(currentUser.id) !== 1) {
+            if (!window.canOpenManagement?.()) {
+                document.getElementById("creatorPanelButton")?.remove();
                 return;
             }
 
@@ -43,7 +43,7 @@
             button.type = "button";
 
             button.textContent =
-                "👑 لوحة تحكم المطوّر";
+                "👑 لوحة التحكم";
 
             button.style.cssText = `
                 width: 100%;
@@ -77,10 +77,20 @@
                 closeButton
             );
 
-        }, 300);
+        }
+        window.addEventListener("account-loaded", syncPanel);
+        syncPanel();
 
         return;
     }
+
+    fetch("/me", {cache:"no-store"}).then(res => res.json()).then(({user}) => {
+        if (!user) return;
+        document.querySelector(".creator-banner h2").textContent = user.fullname;
+        document.querySelector(".creator-banner p").textContent = "@" + user.username;
+        document.querySelector(".creator-badge").textContent =
+            user.role === "owner" ? "👑 المالك" : "🦅 THE CREATOR";
+    }).catch(console.error);
 
     // Dashboard elements
 
@@ -320,7 +330,7 @@
         loadingScreen.hidden = false;
 
         loadingMessage.textContent =
-            "⛔ ليس لديك صلاحية الدخول إلى لوحة المطوّر";
+            "⛔ ليس لديك صلاحية الدخول إلى لوحة التحكم";
 
         loadingMessage.style.color = "#ff6464";
     }

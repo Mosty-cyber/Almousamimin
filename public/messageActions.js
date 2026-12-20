@@ -166,10 +166,106 @@
     // Open Message Options
     // ==============================
 
+    // Only report incoming bubbles actually visible in the open conversation.
+    const seen = new Set();
+    let timer, sending = false;
+    const box = document.getElementById("groupMessagesBox");
+    function scheduleViews() {
+        clearTimeout(timer);
+        timer = setTimeout(reportViews, 450);
+    }
+    async function reportViews() {
+        if (!box || sending || document.hidden || !document.hasFocus() ||
+            document.querySelector("dialog[open]") || !currentUser) return;
+        const group = window.getActiveGroupId?.();
+        if (!group || !box.clientHeight) return;
+        const frame = box.getBoundingClientRect();
+        const ids = [];
+        for (const node of box.querySelectorAll("[data-view-message]")) {
+            const id = Number(node.dataset.viewMessage);
+            if (Number(node.dataset.viewGroup) !== group || seen.has(id)) continue;
+            const r = node.getBoundingClientRect();
+            const top = Math.max(0, frame.top, r.top);
+            const bottom = Math.min(innerHeight, frame.bottom, r.bottom);
+            if (!r.width || !r.height || bottom-top < Math.min(80,r.height*0.5)) continue;
+            const hit = document.elementFromPoint(r.left+r.width/2,(top+bottom)/2);
+            if (hit && node.contains(hit)) ids.push(id);
+        }
+        if (!ids.length) return;
+        sending = true;
+        let retry = false;
+        try {
+            await request("/group-views/"+group, {
+                method:"POST", headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({messageIds:ids.slice(0,100)})
+            });
+            for (const id of ids.slice(0,100)) seen.add(id);
+            while (seen.size>1500) seen.delete(seen.values().next().value);
+        } catch { retry = true; }
+        finally {
+            sending = false;
+            clearTimeout(timer);
+            timer = setTimeout(reportViews, retry ? 15000 : 450);
+        }
+    }
+    if (box) {
+        new MutationObserver(scheduleViews).observe(box,{childList:true});
+        box.addEventListener("scroll",scheduleViews,{passive:true});
+        window.addEventListener("focus",scheduleViews);
+        window.addEventListener("resize",scheduleViews);
+        document.addEventListener("visibilitychange",scheduleViews);
+        document.addEventListener("close",scheduleViews,true);
+        new ResizeObserver(scheduleViews).observe(box);
+    }
+
+    async function showViewers(group,id) {
+        const list = document.createElement("dialog");
+        list.className = "message-action-dialog group-viewers";
+        list.dir = "rtl";
+        list.innerHTML = `<h3>من شاهد الرسالة؟</h3>
+            <p>أول ظهور للرسالة على شاشة كل عضو</p>
+            <section aria-live="polite">جارٍ التحميل…</section>
+            <button type="button" class="action-item">تحديث</button>
+            <button type="button" class="action-item cancel">إغلاق</button>`;
+        const [refresh, close] = list.querySelectorAll("button");
+        const body = list.querySelector("section");
+        list.onclose = () => list.remove();
+        close.onclick = () => list.close();
+        refresh.onclick = async () => {
+            refresh.disabled = true;
+            try {
+                const {viewers} = await request("/group-views/"+group+"/"+id,{cache:"no-store"});
+                list.querySelector("h3").textContent = "شاهد الرسالة ("+viewers.length+")";
+                body.replaceChildren();
+                if (!viewers.length) body.textContent = "لم تُسجّل أي مشاهدة بعد.";
+                for (const v of viewers) {
+                    const row = document.createElement("div");
+                    const name = document.createElement("strong");
+                    const handle = document.createElement("bdi");
+                    const when = document.createElement("time");
+                    name.textContent = v.fullname;
+                    handle.dir = "ltr";
+                    handle.textContent = "@"+v.username;
+                    when.textContent = new Date(v.seen_at).toLocaleString("ar-LB",{
+                        day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"
+                    });
+                    row.append(name, handle, when);
+                    body.append(row);
+                }
+            } catch (error) { body.textContent = error.message; }
+            finally { refresh.disabled = false; }
+        };
+        document.body.append(list);
+        dialog.close();
+        list.showModal();
+        await refresh.onclick();
+    }
+
     async function openOptions(
         type,
         messageId,
-        conversationId
+        conversationId,
+        mine
     ) {
 
         try {
@@ -188,6 +284,10 @@
                 <h3>خيارات الرسالة</h3>
 
             `;
+
+            if (type === "group" && mine) {
+                addButton("👁 من شاهد الرسالة؟", () => showViewers(conversationId, messageId));
+            }
 
             // Copy Message
 
@@ -325,6 +425,12 @@
 
         }
 
+        const mine = Number(message.sender_id) === Number(currentUser?.id);
+        if (type === "group" && !mine) {
+            bubble.dataset.viewMessage = message.id;
+            bubble.dataset.viewGroup = conversationId;
+        }
+
         if (message.edited_at) {
 
             const edited =
@@ -358,7 +464,7 @@
 
                 message.id,
 
-                conversationId
+                conversationId, mine
 
             );
 

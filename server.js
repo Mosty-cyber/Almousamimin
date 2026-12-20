@@ -738,11 +738,15 @@ app.post("/change-role", requireLogin, (req, res) => {
 
     }
 
-    db.prepare(`
-        UPDATE users
-        SET role = ?
-        WHERE id = ?
-    `).run(newRole, targetId);
+    db.transaction(() => {
+        require("./adminAccess").storeRole(db, targetId, newRole);
+        db.prepare(`INSERT INTO creator_action_logs
+            (actor_id,target_id,action,old_value,new_value)
+            VALUES (?,?,'change_role',?,?)`).run(actor.id,targetId,target.role,newRole);
+    })();
+    io.to("user-" + targetId).emit("account-role-changed", {
+        role: newRole, roleInfo: roles[newRole]
+    });
 
     io.emit("roles-updated");
 

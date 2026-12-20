@@ -110,7 +110,7 @@
                         </option>
 
                         <option value="creator">
-                            👑 رسالة المطوّر
+                            👑 إعلان ذهبي
                         </option>
 
                     </select>

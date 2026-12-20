@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 
 // ==============================
@@ -56,8 +57,7 @@ function isCreator(userId) {
 
     return Boolean(
         user &&
-        user.id === 1 &&
-        user.role === "creator"
+        access.isManager(user)
     );
 }
 

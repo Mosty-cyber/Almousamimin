@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 
 module.exports = function (app, io, requireLogin) {
@@ -16,8 +17,7 @@ module.exports = function (app, io, requireLogin) {
 
             if (
                 !creator ||
-                creator.id !== 1 ||
-                creator.role !== "creator"
+                !access.isManager(creator)
             ) {
 
                 return res.status(403).json({

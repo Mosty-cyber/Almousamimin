@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 
 const {
@@ -43,13 +44,12 @@ module.exports = function (app, io, requireLogin) {
 
             if (
                 !actor ||
-                actor.id !== 1 ||
-                actor.role !== "creator"
+                !access.isManager(actor)
             ) {
 
                 return res.status(403).json({
                     success: false,
-                    message: "هذه الصلاحية خاصة بمطور التطبيق"
+                    message: "هذه الصلاحية للإدارة العليا"
                 });
             }
 
@@ -116,8 +116,7 @@ module.exports = function (app, io, requireLogin) {
                 }
 
                 const protectedAccount =
-                    target.id === 1 ||
-                    target.role === "creator";
+                    access.protectedAccount(req.creatorAccount, target);
 
                 const availableRoles = protectedAccount
                     ? []
@@ -266,8 +265,7 @@ module.exports = function (app, io, requireLogin) {
 
                     if (
                         !actor ||
-                        actor.id !== 1 ||
-                        actor.role !== "creator" ||
+                        !access.isManager(actor) ||
                         !canChangeRole(
                             actor,
                             target,
@@ -293,11 +291,7 @@ module.exports = function (app, io, requireLogin) {
 
                     const oldRole = target.role;
 
-                    db.prepare(`
-                        UPDATE users
-                        SET role = ?
-                        WHERE id = ?
-                    `).run(newRole, targetId);
+                    access.storeRole(db, targetId, newRole);
 
                     db.prepare(`
                         INSERT INTO creator_action_logs

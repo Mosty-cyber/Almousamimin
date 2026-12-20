@@ -313,7 +313,7 @@
                 );
 
             if (
-                currentRole === "creator" &&
+                ["creator","owner"].includes(currentRole) &&
                 !goldenOption
             ) {
 
@@ -323,13 +323,13 @@
                 option.value = "creator";
 
                 option.textContent =
-                    "🦅 رسالة المطوّر الذهبية";
+                    "🦅 إعلان ذهبي";
 
                 type.appendChild(option);
             }
 
             if (
-                currentRole !== "creator" &&
+                !["creator","owner"].includes(currentRole) &&
                 goldenOption
             ) {
 

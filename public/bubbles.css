@@ -1,0 +1,53 @@
+.menu { max-height: 84dvh; overflow-y:auto; }
+.soft-chat .messages {
+    direction:rtl; gap:7px;
+    background:radial-gradient(ellipse at 15% 0%, #16304788, transparent 70%), #0b1724;
+    padding:16px clamp(12px,3vw,38px);
+}
+.soft-chat .messages > :is(.sent,.received):not(.sticker-message) {
+    max-width:min(82%,38rem); min-width:0;
+    padding:8px 13px 5px; line-height:1.48;
+    background:#1c3043; color:#f3f8ff;
+    border:0; border-radius:17px 17px 17px 5px;
+    box-shadow:0 1px 2px #0003;
+}
+.soft-chat .messages > .sent:not(.sticker-message) {
+    background:#205786; border-radius:17px 17px 5px 17px;
+}
+.soft-chat .messages > .creator-message:not(.sticker-message) {outline:1px solid #efc36566}
+.soft-chat .messages .message-author { gap:6px; margin-bottom:3px; color:#92dcff; font-size:13px }
+.soft-chat #messages .message-author {display:none}
+.soft-chat .messages .message-author .role-badge {margin:0; padding:2px 5px; font-size:10px}
+.soft-chat .messages .message-time {
+    display:inline-flex; align-items:center; gap:4px;
+    float:left; margin:5px 9px 0 0; opacity:1; color:#b2cbdc; font-size:11px;
+}
+.soft-chat .messages > .sent .message-time { color:#d0e8fa }
+.messages .message-time .read-receipt {
+    margin:0; padding:0; background:none; border:0; box-shadow:none;
+    font-size:14px; line-height:1; color:inherit; max-width:none;
+}
+.messages .message-time .read-receipt.read {color:#77f5ff; padding-right:3px}
+.soft-chat .messages .message-options-btn {margin:0; padding:0 7px; min-height:27px; color:#c0ddf2}
+.role-link { cursor:pointer; text-decoration:underline dotted #82caff; text-underline-offset:4px; padding-block:5px }
+.role-link:focus-visible {outline:2px solid #73dcff}
+.quick-roles {
+    margin:auto; width:min(92vw,390px); max-height:88dvh; overflow:auto;
+    border:1px solid #355677; background:#102338; color:white;
+    border-radius:22px; padding:22px; box-shadow:0 20px 55px #0006;
+}
+.quick-roles::backdrop {background:#020a16bf}
+.quick-roles h2 {font-size:20px}
+.quick-roles p {margin:12px 0; color:#afdcfa; overflow-wrap:anywhere; line-height:1.6}
+.quick-roles select,.quick-roles button {
+    width:100%; font:inherit; border:1px solid #335576; border-radius:12px;
+    background:#182f49; color:white; padding:12px; margin:8px 0;
+}
+.quick-roles button:first-of-type {background:#176fc1}
+.quick-roles button:disabled {opacity:.5}
+.soft-chat .messages > :is(.sent,.received):not(.sticker-message) > p:has(+ .message-time) {
+    display:inline; unicode-bidi:isolate; margin-left:5px;
+}
+.soft-chat .messages p + .message-time {float:none; vertical-align:baseline}
+.soft-chat .messages > :is(.sent,.received) { display:flow-root }
+.soft-chat .messages .message-author .role-link {display:inline-block}

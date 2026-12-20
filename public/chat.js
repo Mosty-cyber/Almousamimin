@@ -137,6 +137,7 @@ async function loadUser() {
     }
 
     currentUser = data.user;
+    window.dispatchEvent(new Event("account-loaded"));
 
     displayName(
         document.getElementById("fullName"),

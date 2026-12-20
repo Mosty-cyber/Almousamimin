@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 
 const { roles } = require("./roles");
@@ -58,7 +59,7 @@ module.exports = function (app, io, requireLogin) {
 
         if (!member) return false;
 
-        if (user.role === "creator") return true;
+        if (access.isManager(user)) return true;
 
         if (member.owner_id === user.id) return true;
 

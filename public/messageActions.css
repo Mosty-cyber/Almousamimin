@@ -198,3 +198,9 @@
     }
 
 }
+.group-viewers {color:#f0f7ff; width:min(390px,94vw)}
+.group-viewers p,.group-viewers time,.group-viewers bdi {font-size:13px;color:#a6c4df}
+.group-viewers p {margin:8px 0 16px}
+.group-viewers section {max-height:46dvh;overflow:auto;padding:6px 0 12px}
+.group-viewers section div {display:grid;gap:4px;text-align:start;padding:12px 5px;border-bottom:1px solid #28405e;overflow-wrap:anywhere}
+.group-viewers time {color:#73d6ff}

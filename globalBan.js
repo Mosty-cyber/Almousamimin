@@ -1,3 +1,4 @@
+const access = require("./adminAccess");
 const db = require("./database");
 
 // Create global ban tables
@@ -177,18 +178,18 @@ function registerRoutes(app, io, requireLogin) {
 
             if (
                 !actor ||
-                actor.id !== 1 ||
-                actor.role !== "creator"
+                !access.isManager(actor)
             ) {
 
                 return res.status(403).json({
 
                     success: false,
 
-                    message: "هذه الصلاحية خاصة بالمطور"
+                    message: "هذه الصلاحية للإدارة العليا"
                 });
             }
 
+            req.manager = actor;
             next();
 
         } catch (error) {
@@ -308,16 +309,14 @@ function registerRoutes(app, io, requireLogin) {
                 // Protect creator
 
                 if (
-                    target.id === 1 ||
-                    target.role === "creator" ||
-                    target.id === actorId
+                    access.protectedAccount(req.manager, target)
                 ) {
 
                     return res.status(403).json({
 
                         success: false,
 
-                        message: "حساب المطور محمي"
+                        message: "هذا الحساب محمي"
                     });
                 }
 

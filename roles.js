@@ -62,7 +62,8 @@ const roles = {
 
 function canChangeRole(actor, target, newRole) {
 
-    if (!actor || !target) {
+    if (!actor || !target || typeof newRole !== "string" || target.id === 1 ||
+        (actor.role === "creator" && actor.id !== 1)) {
         return false;
     }
 

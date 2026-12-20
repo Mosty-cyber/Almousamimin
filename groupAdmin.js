@@ -54,7 +54,7 @@ module.exports = function (app, io, requireLogin) {
 
         }
 
-        if (member.user_id === member.owner_id) {
+        if (member.global_role === "owner" || member.user_id === member.owner_id) {
 
             return 90;
 
